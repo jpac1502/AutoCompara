@@ -22,7 +22,7 @@
   --vermelho-bg: #fee2e2;
   --teal: #0f766e;
   --teal-bg: #ccfbf1;
-  --sombra: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --sombra: 0 2px 10px rgba(15, 23, 42, 0.05);
   --raio: 14px;
 }
 
@@ -56,7 +56,7 @@ body {
 
 main.principal {
   flex: 1;
-  padding-bottom: 36px;
+  padding-bottom: 40px;
 }
 
 .topo {
@@ -607,53 +607,62 @@ select:focus {
   background: #dbeafe;
 }
 
-.blocos-comparacao {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+/* =========================================================
+   CARDS UNIFICADOS DE COMPARAÇÃO (CABEÇALHO + FICHA + PRÓS)
+   ========================================================= */
 
-.grid-placar {
+.grid-comparacao {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
-.card-placar {
+.card-veiculo {
   background: var(--card);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
-  padding: 12px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
 }
 
-.card-placar.v1 {
+.card-veiculo.v1 {
   border-top: 4px solid var(--v1-cor);
 }
 
-.card-placar.v2 {
+.card-veiculo.v2 {
   border-top: 4px solid var(--v2-cor);
+}
+
+.card-topo-conectado {
+  padding: 18px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--borda);
+}
+
+.card-topo-linha1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .badges-linha {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: 6px;
 }
 
 .badge-marca,
 .badge-cat,
 .badge-prop {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
 }
 
 .badge-marca {
@@ -682,210 +691,158 @@ select:focus {
   color: var(--texto-sec);
 }
 
-.placar-titulo {
-  font-size: 0.96rem;
+.veiculo-titulo {
+  font-size: 1.32rem;
   font-weight: 800;
   line-height: 1.25;
   color: var(--texto);
-  overflow-wrap: break-word;
 }
 
-.placar-ano {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
+.veiculo-subtitulo-ano {
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--texto-sec);
   margin-top: 2px;
 }
 
-.placar-preco-box {
-  margin-top: 10px;
-  padding: 8px;
-  border-radius: 8px;
+.preco-fipe-bloco {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
   background: var(--card-sub);
   border: 1px solid var(--borda);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.placar-preco-box.vencedor {
+.preco-fipe-bloco.vencedor {
   background: var(--verde-bg);
   border-color: #86efac;
 }
 
-.placar-preco-label {
+.preco-fipe-label {
   display: block;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--texto-suave);
 }
 
-.placar-preco-box.vencedor .placar-preco-label {
+.preco-fipe-bloco.vencedor .preco-fipe-label {
   color: var(--verde);
 }
 
-.placar-preco-valor {
+.preco-fipe-valor {
   display: block;
-  font-size: 1.05rem;
+  font-size: 1.4rem;
   font-weight: 800;
   color: var(--texto);
+  line-height: 1.2;
 }
 
-.placar-preco-box.vencedor .placar-preco-valor {
+.preco-fipe-bloco.vencedor .preco-fipe-valor {
   color: var(--verde);
 }
 
 .meta-fipe {
-  font-size: 0.68rem;
-  color: var(--texto-suave);
-  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--texto-sec);
+  margin-top: 2px;
 }
 
 .selos-vitoria {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 8px;
+  gap: 6px;
+  margin-top: 12px;
 }
 
 .selo-destaque {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 700;
   background: var(--verde-bg);
   color: var(--verde);
-  padding: 2px 7px;
+  padding: 3px 9px;
   border-radius: 999px;
 }
 
-.matriz-corpo {
-  padding: 0;
-}
-
-.matriz-linha {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "label label"
-    "v1 v2";
+.secao-ficha-conectada {
   border-bottom: 1px solid var(--borda);
 }
 
-.matriz-linha:last-child {
+.subbarra-secao {
+  background: var(--card-sub);
+  padding: 8px 20px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+  border-bottom: 1px solid var(--borda);
+}
+
+.lista-specs {
+  list-style: none;
+}
+
+.lista-specs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.93rem;
+}
+
+.lista-specs li:last-child {
   border-bottom: none;
 }
 
-.matriz-label {
-  grid-area: label;
-  background: var(--card-sub);
-  padding: 7px 14px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+.spec-label {
   color: var(--texto-sec);
-  border-bottom: 1px solid var(--borda);
+  font-weight: 500;
+  flex-shrink: 0;
 }
 
-.matriz-celula {
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  min-width: 0;
-}
-
-.matriz-celula.v1 {
-  grid-area: v1;
-  border-right: 1px solid var(--borda);
-}
-
-.matriz-celula.v2 {
-  grid-area: v2;
-}
-
-.matriz-celula.vencedor {
-  background: #f0fdf4;
-}
-
-.matriz-valor {
-  font-size: 0.88rem;
+.spec-valor {
   font-weight: 700;
   color: var(--texto);
-  overflow-wrap: break-word;
+  text-align: right;
 }
 
-.matriz-celula.vencedor .matriz-valor {
+.lista-specs li.vencedor {
+  background-color: #f0fdf4;
+  box-shadow: inset 3px 0 0 var(--verde-vivo);
+}
+
+.lista-specs li.vencedor .spec-valor {
   color: var(--verde);
 }
 
-.barra-progresso-trilha {
-  width: 100%;
-  height: 6px;
-  background: #e2e8f0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.barra-progresso-preenchimento {
-  height: 100%;
-  border-radius: 999px;
-  background: #94a3b8;
-  transition: width 0.25s ease;
-}
-
-.matriz-celula.vencedor .barra-progresso-preenchimento {
-  background: var(--verde-vivo);
-}
-
-.grid-analise-dupla {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.card-analise {
-  background: var(--card);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra);
-  overflow: hidden;
-}
-
-.analise-topo {
-  padding: 12px 14px;
-  background: var(--card-sub);
-  border-bottom: 1px solid var(--borda);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.analise-topo h3 {
-  font-size: 0.94rem;
-  font-weight: 800;
-}
-
-.analise-corpo {
-  padding: 14px;
+.secao-analise-conectada {
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+  flex: 1;
 }
 
-.subbloco-pontos h4 {
-  font-size: 0.8rem;
+.bloco-pontos h3 {
+  font-size: 0.92rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   margin-bottom: 8px;
 }
 
-.subbloco-pontos.positivos h4 {
+.bloco-pontos.positivos h3 {
   color: var(--verde);
 }
 
-.subbloco-pontos.negativos h4 {
+.bloco-pontos.negativos h3 {
   color: var(--vermelho);
 }
 
@@ -897,10 +854,10 @@ select:focus {
 }
 
 .lista-pontos li {
-  font-size: 0.85rem;
-  padding: 8px 11px;
+  font-size: 0.88rem;
+  padding: 9px 12px;
   border-radius: 8px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .positivos .lista-pontos li {
@@ -978,47 +935,10 @@ select:focus {
     flex-wrap: wrap;
   }
 
-  .grid-placar {
-    gap: 16px;
-  }
-
-  .card-placar {
-    padding: 20px;
-  }
-
-  .placar-titulo {
-    font-size: 1.32rem;
-  }
-
-  .placar-preco-valor {
-    font-size: 1.35rem;
-  }
-
-  .matriz-linha {
-    grid-template-columns: 230px 1fr 1fr;
-    grid-template-areas: "label v1 v2";
-  }
-
-  .matriz-label {
-    border-bottom: none;
-    border-right: 1px solid var(--borda);
-    display: flex;
-    align-items: center;
-    padding: 14px 18px;
-    font-size: 0.8rem;
-  }
-
-  .matriz-celula {
-    padding: 14px 18px;
-  }
-
-  .matriz-valor {
-    font-size: 0.98rem;
-  }
-
-  .grid-analise-dupla {
+  .grid-comparacao {
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 20px;
+    align-items: stretch;
   }
 
   .seletores-marcas-grid {

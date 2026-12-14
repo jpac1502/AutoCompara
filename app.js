@@ -424,235 +424,139 @@ function calcularSelosVitoria(carro, rival) {
     if (carro.consumoCidade > rival.consumoCidade) selos.push("Mais econômico");
   }
 
-  return selos.map((s) => `<span class="selo-destaque">✓ ${s}</span>`).join("");
+  if (selos.length === 0) return "";
+  return `<div class="selos-vitoria">${selos.map((s) => `<span class="selo-destaque">✓ ${s}</span>`).join("")}</div>`;
 }
 
-function renderizarCardPlacar(carro, rival, ladoClasse) {
+function renderizarLinhasSpecsConectadas(carro, rival) {
+  const ganhouPotencia = carro.potencia > rival.potencia ? "vencedor" : "";
+  const ganhouMala = carro.portaMalas > rival.portaMalas ? "vencedor" : "";
+
+  let linhasEficiencia = "";
+
+  if (carro.propulsao === "Elétrico") {
+    const ganhouAut = rival.propulsao === "Elétrico" && carro.autonomiaInmetro > rival.autonomiaInmetro ? "vencedor" : "";
+    const ganhouBat = rival.propulsao === "Elétrico" && carro.bateriaKwh > rival.bateriaKwh ? "vencedor" : "";
+
+    linhasEficiencia = `
+      <li class="${ganhouAut}">
+        <span class="spec-label">Autonomia (Inmetro)</span>
+        <span class="spec-valor">${carro.autonomiaInmetro} km</span>
+      </li>
+      <li class="${ganhouBat}">
+        <span class="spec-label">Capacidade da Bateria</span>
+        <span class="spec-valor">${carro.bateriaKwh} kWh</span>
+      </li>
+    `;
+  } else {
+    const ganhouCidade = rival.propulsao !== "Elétrico" && carro.consumoCidade > rival.consumoCidade ? "vencedor" : "";
+    const ganhouEstrada = rival.propulsao !== "Elétrico" && carro.consumoEstrada > rival.consumoEstrada ? "vencedor" : "";
+
+    linhasEficiencia = `
+      <li class="${ganhouCidade}">
+        <span class="spec-label">Consumo Cidade (Gas.)</span>
+        <span class="spec-valor">${carro.consumoCidade} km/l</span>
+      </li>
+      <li class="${ganhouEstrada}">
+        <span class="spec-label">Consumo Estrada (Gas.)</span>
+        <span class="spec-valor">${carro.consumoEstrada} km/l</span>
+      </li>
+    `;
+  }
+
+  let linhaModoEletrico = "";
+  if (carro.autonomiaEletrica || rival.autonomiaEletrica) {
+    const ganhouAutEl = Boolean(
+      carro.autonomiaEletrica &&
+      rival.autonomiaEletrica &&
+      carro.autonomiaEletrica > rival.autonomiaEletrica
+    );
+    const valorModoEl = carro.autonomiaEletrica
+      ? `${carro.autonomiaEletrica} km`
+      : carro.propulsao === "Elétrico"
+        ? "100% Elétrico"
+        : "Não possui";
+
+    linhaModoEletrico = `
+      <li class="${ganhouAutEl ? "vencedor" : ""}">
+        <span class="spec-label">Autonomia Modo Elétrico</span>
+        <span class="spec-valor">${valorModoEl}</span>
+      </li>
+    `;
+  }
+
+  return `
+    <li>
+      <span class="spec-label">Motorização</span>
+      <span class="spec-valor">${carro.motor}</span>
+    </li>
+    <li class="${ganhouPotencia}">
+      <span class="spec-label">Potência</span>
+      <span class="spec-valor">${carro.potencia} cv</span>
+    </li>
+    <li>
+      <span class="spec-label">Câmbio</span>
+      <span class="spec-valor">${carro.cambio}</span>
+    </li>
+    ${linhasEficiencia}
+    ${linhaModoEletrico}
+    <li class="${ganhouMala}">
+      <span class="spec-label">Porta-malas / Caçamba</span>
+      <span class="spec-valor">${carro.portaMalas} litros</span>
+    </li>
+  `;
+}
+
+function renderizarCardVeiculoConectado(carro, rival, ladoClasse, rotuloLado) {
   const ganhouPreco = carro.preco < rival.preco ? "vencedor" : "";
   const infoFipe = carro.codigoFipe
     ? `<div class="meta-fipe">FIPE ${carro.codigoFipe} • Ref. ${carro.mesReferencia}</div>`
     : "";
 
-  return `
-    <article class="card-placar ${ladoClasse}">
-      <div>
-        <div class="badges-linha">
-          <span class="badge-marca">${carro.marca}</span>
-          <span class="badge-prop ${classePropulsao(carro.propulsao)}">${carro.propulsao}</span>
-          <span class="badge-cat">${carro.categoria}</span>
-        </div>
-        <h2 class="placar-titulo">${carro.modelo}</h2>
-        <span class="placar-ano">Ano ${carro.ano}</span>
-      </div>
-
-      <div>
-        <div class="placar-preco-box ${ganhouPreco}">
-          <span class="placar-preco-label">Preço Tabela FIPE</span>
-          <span class="placar-preco-valor">${formatarMoeda(carro.preco)}</span>
-          ${infoFipe}
-        </div>
-        <div class="selos-vitoria">${calcularSelosVitoria(carro, rival)}</div>
-      </div>
-    </article>
-  `;
-}
-
-function renderizarLinhaMatriz(label, texto1, texto2, opcoes = {}) {
-  const {
-    vence1 = false,
-    vence2 = false,
-    barra1 = null,
-    barra2 = null
-  } = opcoes;
-
-  const htmlBarra1 = barra1 !== null
-    ? `<div class="barra-progresso-trilha"><div class="barra-progresso-preenchimento" style="width:${Math.max(10, Math.min(100, barra1))}%"></div></div>`
-    : "";
-
-  const htmlBarra2 = barra2 !== null
-    ? `<div class="barra-progresso-trilha"><div class="barra-progresso-preenchimento" style="width:${Math.max(10, Math.min(100, barra2))}%"></div></div>`
-    : "";
-
-  return `
-    <div class="matriz-linha">
-      <div class="matriz-label">${label}</div>
-      <div class="matriz-celula v1 ${vence1 ? "vencedor" : ""}">
-        <span class="matriz-valor">${texto1}</span>
-        ${htmlBarra1}
-      </div>
-      <div class="matriz-celula v2 ${vence2 ? "vencedor" : ""}">
-        <span class="matriz-valor">${texto2}</span>
-        ${htmlBarra2}
-      </div>
-    </div>
-  `;
-}
-
-function renderizarMatrizTecnica(c1, c2) {
-  const maxPreco = Math.max(c1.preco, c2.preco) || 1;
-  const maxPotencia = Math.max(c1.potencia, c2.potencia) || 1;
-  const maxMala = Math.max(c1.portaMalas, c2.portaMalas) || 1;
-
-  const ehEv1 = c1.propulsao === "Elétrico";
-  const ehEv2 = c2.propulsao === "Elétrico";
-  const ambosEv = ehEv1 && ehEv2;
-  const ambosCombOuHib = !ehEv1 && !ehEv2;
-
-  const labelEficiencia1 = ambosEv
-    ? "Autonomia (Inmetro)"
-    : ambosCombOuHib
-      ? "Consumo Cidade (Gas.)"
-      : "Autonomia / Consumo Cidade";
-
-  const valEf1 = ehEv1 ? `${c1.autonomiaInmetro} km` : `${c1.consumoCidade} km/l`;
-  const valEf2 = ehEv2 ? `${c2.autonomiaInmetro} km` : `${c2.consumoCidade} km/l`;
-
-  let venceEf1 = false;
-  let venceEf2 = false;
-  let barraEf1 = null;
-  let barraEf2 = null;
-
-  if (ambosEv) {
-    const maxAut = Math.max(c1.autonomiaInmetro, c2.autonomiaInmetro) || 1;
-    venceEf1 = c1.autonomiaInmetro > c2.autonomiaInmetro;
-    venceEf2 = c2.autonomiaInmetro > c1.autonomiaInmetro;
-    barraEf1 = (c1.autonomiaInmetro / maxAut) * 100;
-    barraEf2 = (c2.autonomiaInmetro / maxAut) * 100;
-  } else if (ambosCombOuHib) {
-    const maxCid = Math.max(c1.consumoCidade, c2.consumoCidade) || 1;
-    venceEf1 = c1.consumoCidade > c2.consumoCidade;
-    venceEf2 = c2.consumoCidade > c1.consumoCidade;
-    barraEf1 = (c1.consumoCidade / maxCid) * 100;
-    barraEf2 = (c2.consumoCidade / maxCid) * 100;
-  }
-
-  const labelEficiencia2 = ambosEv
-    ? "Capacidade da Bateria"
-    : ambosCombOuHib
-      ? "Consumo Estrada (Gas.)"
-      : "Bateria / Consumo Estrada";
-
-  const valSec1 = ehEv1 ? `${c1.bateriaKwh} kWh` : `${c1.consumoEstrada} km/l`;
-  const valSec2 = ehEv2 ? `${c2.bateriaKwh} kWh` : `${c2.consumoEstrada} km/l`;
-
-  let venceSec1 = false;
-  let venceSec2 = false;
-  let barraSec1 = null;
-  let barraSec2 = null;
-
-  if (ambosEv) {
-    const maxBat = Math.max(c1.bateriaKwh, c2.bateriaKwh) || 1;
-    venceSec1 = c1.bateriaKwh > c2.bateriaKwh;
-    venceSec2 = c2.bateriaKwh > c1.bateriaKwh;
-    barraSec1 = (c1.bateriaKwh / maxBat) * 100;
-    barraSec2 = (c2.bateriaKwh / maxBat) * 100;
-  } else if (ambosCombOuHib) {
-    const maxEst = Math.max(c1.consumoEstrada, c2.consumoEstrada) || 1;
-    venceSec1 = c1.consumoEstrada > c2.consumoEstrada;
-    venceSec2 = c2.consumoEstrada > c1.consumoEstrada;
-    barraSec1 = (c1.consumoEstrada / maxEst) * 100;
-    barraSec2 = (c2.consumoEstrada / maxEst) * 100;
-  }
-
-  let linhaPhev = "";
-  if (c1.autonomiaEletrica || c2.autonomiaEletrica) {
-    const txtPhev1 = c1.autonomiaEletrica
-      ? `${c1.autonomiaEletrica} km`
-      : ehEv1 ? "100% Elétrico" : "Não possui";
-    const txtPhev2 = c2.autonomiaEletrica
-      ? `${c2.autonomiaEletrica} km`
-      : ehEv2 ? "100% Elétrico" : "Não possui";
-
-    linhaPhev = renderizarLinhaMatriz(
-      "Autonomia Modo Elétrico",
-      txtPhev1,
-      txtPhev2,
-      {
-        vence1: Boolean(c1.autonomiaEletrica && c2.autonomiaEletrica && c1.autonomiaEletrica > c2.autonomiaEletrica),
-        vence2: Boolean(c1.autonomiaEletrica && c2.autonomiaEletrica && c2.autonomiaEletrica > c1.autonomiaEletrica)
-      }
-    );
-  }
-
-  return `
-    <div class="bloco">
-      <div class="bloco-cabecalho">
-        <div>
-          <span class="bloco-eyebrow">Ficha Técnica</span>
-          <h3 class="bloco-titulo">Comparativo Direto de Especificações</h3>
-        </div>
-      </div>
-      <div class="matriz-corpo">
-        ${renderizarLinhaMatriz(
-          "Preço Tabela FIPE",
-          formatarMoeda(c1.preco),
-          formatarMoeda(c2.preco),
-          {
-            vence1: c1.preco < c2.preco,
-            vence2: c2.preco < c1.preco,
-            barra1: (c1.preco / maxPreco) * 100,
-            barra2: (c2.preco / maxPreco) * 100
-          }
-        )}
-        ${renderizarLinhaMatriz("Motorização", c1.motor, c2.motor)}
-        ${renderizarLinhaMatriz(
-          "Potência Combinada",
-          `${c1.potencia} cv`,
-          `${c2.potencia} cv`,
-          {
-            vence1: c1.potencia > c2.potencia,
-            vence2: c2.potencia > c1.potencia,
-            barra1: (c1.potencia / maxPotencia) * 100,
-            barra2: (c2.potencia / maxPotencia) * 100
-          }
-        )}
-        ${renderizarLinhaMatriz("Transmissão", c1.cambio, c2.cambio)}
-        ${renderizarLinhaMatriz(labelEficiencia1, valEf1, valEf2, {
-          vence1: venceEf1,
-          vence2: venceEf2,
-          barra1: barraEf1,
-          barra2: barraEf2
-        })}
-        ${renderizarLinhaMatriz(labelEficiencia2, valSec1, valSec2, {
-          vence1: venceSec1,
-          vence2: venceSec2,
-          barra1: barraSec1,
-          barra2: barraSec2
-        })}
-        ${linhaPhev}
-        ${renderizarLinhaMatriz(
-          "Porta-malas / Caçamba",
-          `${c1.portaMalas} litros`,
-          `${c2.portaMalas} litros`,
-          {
-            vence1: c1.portaMalas > c2.portaMalas,
-            vence2: c2.portaMalas > c1.portaMalas,
-            barra1: (c1.portaMalas / maxMala) * 100,
-            barra2: (c2.portaMalas / maxMala) * 100
-          }
-        )}
-      </div>
-    </div>
-  `;
-}
-
-function renderizarCardAnalise(carro, ladoClasse, rotuloLado) {
   const listaPositivos = carro.positivos.map((item) => `<li>+ ${item}</li>`).join("");
   const listaNegativos = carro.negativos.map((item) => `<li>- ${item}</li>`).join("");
 
   return `
-    <article class="card-analise">
-      <div class="analise-topo">
-        <h3>${carro.marca} ${carro.modelo} (${carro.ano})</h3>
-        <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
+    <article class="card-veiculo ${ladoClasse}">
+      <div class="card-topo-conectado">
+        <div class="card-topo-linha1">
+          <div class="badges-linha">
+            <span class="badge-marca">${carro.marca}</span>
+            <span class="badge-prop ${classePropulsao(carro.propulsao)}">${carro.propulsao}</span>
+            <span class="badge-cat">${carro.categoria}</span>
+          </div>
+          <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
+        </div>
+
+        <h2 class="veiculo-titulo">${carro.modelo}</h2>
+        <div class="veiculo-subtitulo-ano">Ano ${carro.ano}</div>
+
+        <div class="preco-fipe-bloco ${ganhouPreco}">
+          <div>
+            <span class="preco-fipe-label">Preço Tabela FIPE</span>
+            <span class="preco-fipe-valor">${formatarMoeda(carro.preco)}</span>
+          </div>
+          ${infoFipe}
+        </div>
+
+        ${calcularSelosVitoria(carro, rival)}
       </div>
-      <div class="analise-corpo">
-        <div class="subbloco-pontos positivos">
-          <h4>Pontos Positivos</h4>
+
+      <div class="secao-ficha-conectada">
+        <div class="subbarra-secao">Ficha Técnica</div>
+        <ul class="lista-specs">
+          ${renderizarLinhasSpecsConectadas(carro, rival)}
+        </ul>
+      </div>
+
+      <div class="secao-analise-conectada">
+        <div class="bloco-pontos positivos">
+          <h3>Pontos Positivos</h3>
           <ul class="lista-pontos">${listaPositivos}</ul>
         </div>
-        <div class="subbloco-pontos negativos">
-          <h4>Pontos Negativos / Atenção</h4>
+
+        <div class="bloco-pontos negativos">
+          <h3>Pontos Negativos / Atenção</h3>
           <ul class="lista-pontos">${listaNegativos}</ul>
         </div>
       </div>
@@ -664,42 +568,81 @@ function renderizarComparacaoModelos() {
   const carro1 = CATALOGO.find((c) => c.id === lados[1].spec.value) || CATALOGO[0];
   const carro2 = CATALOGO.find((c) => c.id === lados[2].spec.value) || CATALOGO[1];
 
-  const htmlPlacar = `
-    <div class="grid-placar" id="bloco-placar">
-      ${renderizarCardPlacar(carro1, carro2, "v1")}
-      ${renderizarCardPlacar(carro2, carro1, "v2")}
+  resultadoModelos.innerHTML = `
+    <div class="grid-comparacao" id="bloco-placar">
+      ${renderizarCardVeiculoConectado(carro1, carro2, "v1", "Veículo 1")}
+      ${renderizarCardVeiculoConectado(carro2, carro1, "v2", "Veículo 2")}
     </div>
   `;
 
-  const htmlMatriz = renderizarMatrizTecnica(carro1, carro2);
-
-  const htmlAnalise = `
-    <div class="grid-analise-dupla">
-      ${renderizarCardAnalise(carro1, "v1", "Veículo 1")}
-      ${renderizarCardAnalise(carro2, "v2", "Veículo 2")}
-    </div>
-  `;
-
-  resultadoModelos.innerHTML = htmlPlacar + htmlMatriz + htmlAnalise;
   atualizarSeoEUrl(carro1, carro2);
 }
 
-function renderizarCardPlacarMarca(marca, rival, ladoClasse) {
+function renderizarCardMarcaConectado(marca, rival, ladoClasse, rotuloLado) {
   const mediaMarca = ((marca.manutencaoNota + marca.revendaNota + marca.redeNota + marca.posVendaNota) / 4).toFixed(1);
   const mediaRival = ((rival.manutencaoNota + rival.revendaNota + rival.redeNota + rival.posVendaNota) / 4).toFixed(1);
   const venceuGeral = Number(mediaMarca) > Number(mediaRival) ? "vencedor" : "";
 
+  const ganhouManut = marca.manutencaoNota > rival.manutencaoNota ? "vencedor" : "";
+  const ganhouRevenda = marca.revendaNota > rival.revendaNota ? "vencedor" : "";
+  const ganhouRede = marca.redeNota > rival.redeNota ? "vencedor" : "";
+  const ganhouPos = marca.posVendaNota > rival.posVendaNota ? "vencedor" : "";
+
+  const listaPositivos = marca.positivos.map((item) => `<li>+ ${item}</li>`).join("");
+  const listaNegativos = marca.negativos.map((item) => `<li>- ${item}</li>`).join("");
+
   return `
-    <article class="card-placar ${ladoClasse}">
-      <div>
-        <div class="badges-linha">
-          <span class="badge-marca">${marca.pais}</span>
+    <article class="card-veiculo ${ladoClasse}">
+      <div class="card-topo-conectado">
+        <div class="card-topo-linha1">
+          <div class="badges-linha">
+            <span class="badge-marca">${marca.pais}</span>
+          </div>
+          <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
         </div>
-        <h2 class="placar-titulo">${marca.nome}</h2>
+
+        <h2 class="veiculo-titulo">${marca.nome}</h2>
+
+        <div class="preco-fipe-bloco ${venceuGeral}">
+          <div>
+            <span class="preco-fipe-label">Média Geral AutoCompara</span>
+            <span class="preco-fipe-valor">${mediaMarca} / 10</span>
+          </div>
+        </div>
       </div>
-      <div class="placar-preco-box ${venceuGeral}">
-        <span class="placar-preco-label">Média Geral AutoCompara</span>
-        <span class="placar-preco-valor">${mediaMarca} / 10</span>
+
+      <div class="secao-ficha-conectada">
+        <div class="subbarra-secao">Avaliação de Mercado</div>
+        <ul class="lista-specs">
+          <li class="${ganhouManut}">
+            <span class="spec-label">Manutenção (${marca.manutencaoNota}/10)</span>
+            <span class="spec-valor">${marca.manutencaoTexto}</span>
+          </li>
+          <li class="${ganhouRevenda}">
+            <span class="spec-label">Revenda (${marca.revendaNota}/10)</span>
+            <span class="spec-valor">${marca.revendaTexto}</span>
+          </li>
+          <li class="${ganhouRede}">
+            <span class="spec-label">Rede (${marca.redeNota}/10)</span>
+            <span class="spec-valor">${marca.redeTexto}</span>
+          </li>
+          <li class="${ganhouPos}">
+            <span class="spec-label">Pós-venda (${marca.posVendaNota}/10)</span>
+            <span class="spec-valor">${marca.posVendaTexto}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="secao-analise-conectada">
+        <div class="bloco-pontos positivos">
+          <h3>Pontos Fortes da Marca</h3>
+          <ul class="lista-pontos">${listaPositivos}</ul>
+        </div>
+
+        <div class="bloco-pontos negativos">
+          <h3>Pontos Fracos da Marca</h3>
+          <ul class="lista-pontos">${listaNegativos}</ul>
+        </div>
       </div>
     </article>
   `;
@@ -709,78 +652,12 @@ function renderizarComparacaoMarcas() {
   const m1 = MARCAS.find((m) => m.id === selectMarca1.value);
   const m2 = MARCAS.find((m) => m.id === selectMarca2.value);
 
-  const htmlPlacar = `
-    <div class="grid-placar">
-      ${renderizarCardPlacarMarca(m1, m2, "v1")}
-      ${renderizarCardPlacarMarca(m2, m1, "v2")}
+  resultadoMarcas.innerHTML = `
+    <div class="grid-comparacao">
+      ${renderizarCardMarcaConectado(m1, m2, "v1", "Montadora 1")}
+      ${renderizarCardMarcaConectado(m2, m1, "v2", "Montadora 2")}
     </div>
   `;
-
-  const htmlMatriz = `
-    <div class="bloco">
-      <div class="bloco-cabecalho">
-        <div>
-          <span class="bloco-eyebrow">Índices</span>
-          <h3 class="bloco-titulo">Comparativo de Pós-Venda e Mercado</h3>
-        </div>
-      </div>
-      <div class="matriz-corpo">
-        ${renderizarLinhaMatriz(
-          "Manutenção",
-          `${m1.manutencaoNota}/10 — ${m1.manutencaoTexto}`,
-          `${m2.manutencaoNota}/10 — ${m2.manutencaoTexto}`,
-          {
-            vence1: m1.manutencaoNota > m2.manutencaoNota,
-            vence2: m2.manutencaoNota > m1.manutencaoNota,
-            barra1: m1.manutencaoNota * 10,
-            barra2: m2.manutencaoNota * 10
-          }
-        )}
-        ${renderizarLinhaMatriz(
-          "Liquidez e Revenda",
-          `${m1.revendaNota}/10 — ${m1.revendaTexto}`,
-          `${m2.revendaNota}/10 — ${m2.revendaTexto}`,
-          {
-            vence1: m1.revendaNota > m2.revendaNota,
-            vence2: m2.revendaNota > m1.revendaNota,
-            barra1: m1.revendaNota * 10,
-            barra2: m2.revendaNota * 10
-          }
-        )}
-        ${renderizarLinhaMatriz(
-          "Rede Autorizada",
-          `${m1.redeNota}/10 — ${m1.redeTexto}`,
-          `${m2.redeNota}/10 — ${m2.redeTexto}`,
-          {
-            vence1: m1.redeNota > m2.redeNota,
-            vence2: m2.redeNota > m1.redeNota,
-            barra1: m1.redeNota * 10,
-            barra2: m2.redeNota * 10
-          }
-        )}
-        ${renderizarLinhaMatriz(
-          "Atendimento Pós-venda",
-          `${m1.posVendaNota}/10 — ${m1.posVendaTexto}`,
-          `${m2.posVendaNota}/10 — ${m2.posVendaTexto}`,
-          {
-            vence1: m1.posVendaNota > m2.posVendaNota,
-            vence2: m2.posVendaNota > m1.posVendaNota,
-            barra1: m1.posVendaNota * 10,
-            barra2: m2.posVendaNota * 10
-          }
-        )}
-      </div>
-    </div>
-  `;
-
-  const htmlAnalise = `
-    <div class="grid-analise-dupla">
-      ${renderizarCardAnalise({ marca: "", modelo: m1.nome, ano: m1.pais, positivos: m1.positivos, negativos: m1.negativos }, "v1", "Montadora 1")}
-      ${renderizarCardAnalise({ marca: "", modelo: m2.nome, ano: m2.pais, positivos: m2.positivos, negativos: m2.negativos }, "v2", "Montadora 2")}
-    </div>
-  `;
-
-  resultadoMarcas.innerHTML = htmlPlacar + htmlMatriz + htmlAnalise;
 }
 
 [1, 2].forEach((lado) => {
@@ -849,7 +726,7 @@ window.addEventListener("scroll", () => {
   }
 
   const rect = placar.getBoundingClientRect();
-  const mostrar = rect.bottom < 0;
+  const mostrar = rect.top < -180;
   barraSticky.classList.toggle("visivel", mostrar);
   barraSticky.setAttribute("aria-hidden", String(!mostrar));
 }, { passive: true });
