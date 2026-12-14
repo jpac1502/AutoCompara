@@ -54,12 +54,17 @@ function renderizarCardCarro(carro, rival) {
   const listaPositivos = carro.positivos.map((item) => `<li>+ ${item}</li>`).join("");
   const listaNegativos = carro.negativos.map((item) => `<li>- ${item}</li>`).join("");
 
+  const infoFipe = carro.codigoFipe
+    ? `<div class="meta-fipe">FIPE ${carro.codigoFipe} • Ref. ${carro.mesReferencia}</div>`
+    : "";
+
   return `
     <article class="card-veiculo">
       <div class="card-header">
         <span class="badge-marca">${carro.marca}</span>
         <h2>${carro.modelo} (${carro.ano})</h2>
         <div class="preco-fipe ${ganhouPreco}">${formatarMoeda(carro.preco)}</div>
+        ${infoFipe}
       </div>
 
       <ul class="lista-specs">

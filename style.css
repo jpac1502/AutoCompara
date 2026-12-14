@@ -250,3 +250,8 @@ select {
     grid-template-columns: 1fr;
   }
 }
+.meta-fipe {
+  font-size: 0.78rem;
+  color: var(--texto-sec);
+  margin-top: 4px;
+}
