@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCompara | Comparador de Carros e Marcas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <h1>Auto<span>Compara</span></h1>
+      <nav class="abas">
+        <button class="aba-btn ativa" data-aba="modelos">Comparar Modelos</button>
+        <button class="aba-btn" data-aba="marcas">Comparar Marcas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="secao-modelos" class="secao ativa">
+      <div class="seletores-box">
+        <div class="campo">
+          <label for="select-carro-1">Carro 1</label>
+          <select id="select-carro-1"></select>
+        </div>
+        <button id="btn-inverter" class="btn-secundario" title="Inverter carros">⇄</button>
+        <div class="campo">
+          <label for="select-carro-2">Carro 2</label>
+          <select id="select-carro-2"></select>
+        </div>
+      </div>
+      <div id="resultado-modelos" class="grid-comparacao"></div>
+    </section>
+
+    <section id="secao-marcas" class="secao">
+      <div class="seletores-box">
+        <div class="campo">
+          <label for="select-marca-1">Marca 1</label>
+          <select id="select-marca-1"></select>
+        </div>
+        <div class="campo">
+          <label for="select-marca-2">Marca 2</label>
+          <select id="select-marca-2"></select>
+        </div>
+      </div>
+      <div id="resultado-marcas" class="grid-comparacao"></div>
+    </section>
+  </main>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
