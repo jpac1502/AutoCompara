@@ -22,19 +22,27 @@ body {
   background-color: var(--bg);
   color: var(--texto);
   line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .container {
   max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 16px;
+}
+
+main.container {
+  flex: 1;
 }
 
 .topo {
   background: var(--card);
   border-bottom: 1px solid var(--borda);
   padding: 16px 0;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .topo-conteudo {
@@ -52,6 +60,11 @@ body {
 
 .topo h1 span {
   color: var(--primaria);
+}
+
+.subtitulo {
+  font-size: 0.85rem;
+  color: var(--texto-sec);
 }
 
 .abas {
@@ -83,6 +96,38 @@ body {
   display: block;
 }
 
+.barra-filtros {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--texto-sec);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-btn.ativa {
+  background: var(--texto);
+  color: #ffffff;
+  border-color: var(--texto);
+}
+
 .seletores-box {
   background: var(--card);
   border: 1px solid var(--borda);
@@ -91,7 +136,7 @@ body {
   display: flex;
   align-items: flex-end;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .campo {
@@ -121,13 +166,50 @@ select {
   padding: 10px 14px;
   border: 1px solid var(--borda);
   background: var(--bg);
+  color: var(--texto);
   border-radius: 6px;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .btn-secundario:hover {
   background: var(--borda);
+}
+
+.btn-link {
+  background: var(--card);
+  font-size: 0.85rem;
+  padding: 7px 12px;
+}
+
+.atalhos-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.atalhos-titulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-sec);
+}
+
+.atalho-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--borda);
+  background: var(--card);
+  color: var(--primaria);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.atalho-btn:hover {
+  background: #dbeafe;
 }
 
 .grid-comparacao {
@@ -150,6 +232,12 @@ select {
   margin-bottom: 16px;
 }
 
+.badges-linha {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
 .badge-marca {
   display: inline-block;
   font-size: 0.75rem;
@@ -159,7 +247,16 @@ select {
   background: #dbeafe;
   padding: 2px 8px;
   border-radius: 4px;
-  margin-bottom: 6px;
+}
+
+.badge-cat {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-sec);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 4px;
 }
 
 .card-header h2 {
@@ -171,6 +268,14 @@ select {
   font-weight: 700;
   color: var(--texto);
   margin-top: 6px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+
+.meta-fipe {
+  font-size: 0.78rem;
+  color: var(--texto-sec);
+  margin-top: 4px;
 }
 
 .lista-specs {
@@ -240,6 +345,15 @@ select {
   color: #7f1d1d;
 }
 
+.rodape {
+  background: var(--card);
+  border-top: 1px solid var(--borda);
+  padding: 16px 0;
+  font-size: 0.82rem;
+  color: var(--texto-sec);
+  text-align: center;
+}
+
 @media (max-width: 768px) {
   .seletores-box {
     flex-direction: column;
@@ -249,9 +363,4 @@ select {
   .grid-comparacao {
     grid-template-columns: 1fr;
   }
-}
-.meta-fipe {
-  font-size: 0.78rem;
-  color: var(--texto-sec);
-  margin-top: 4px;
 }

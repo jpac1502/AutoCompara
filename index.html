@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoCompara | Comparador de Carros e Marcas</title>
+  <title>AutoCompara | Comparador de Carros, Tabela FIPE, Prós e Contras</title>
+  <meta name="description" content="Compare carros lado a lado com preços da Tabela FIPE, consumo, potência, pontos positivos, pontos negativos e avaliação entre marcas.">
+  <meta property="og:title" content="AutoCompara | Comparador de Carros e Marcas">
+  <meta property="og:description" content="Compare ficha técnica, preço FIPE, consumo e pontos positivos e negativos de carros e montadoras.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://jpac1502.github.io/AutoCompara/">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topo">
     <div class="container topo-conteudo">
-      <h1>Auto<span>Compara</span></h1>
+      <div>
+        <h1>Auto<span>Compara</span></h1>
+        <p class="subtitulo">Comparador técnico com preço FIPE, prós e contras reais</p>
+      </div>
       <nav class="abas">
         <button class="aba-btn ativa" data-aba="modelos">Comparar Modelos</button>
         <button class="aba-btn" data-aba="marcas">Comparar Marcas</button>
@@ -19,6 +27,17 @@
 
   <main class="container">
     <section id="secao-modelos" class="secao ativa">
+      <div class="barra-filtros">
+        <div class="categorias" id="filtros-categoria">
+          <button class="cat-btn ativa" data-cat="Todos">Todos</button>
+          <button class="cat-btn" data-cat="Hatch">Hatches</button>
+          <button class="cat-btn" data-cat="Sedan">Sedans</button>
+          <button class="cat-btn" data-cat="SUV">SUVs</button>
+          <button class="cat-btn" data-cat="Picape">Picapes</button>
+        </div>
+        <button id="btn-compartilhar" class="btn-secundario btn-link">Copiar link da comparação</button>
+      </div>
+
       <div class="seletores-box">
         <div class="campo">
           <label for="select-carro-1">Carro 1</label>
@@ -30,6 +49,15 @@
           <select id="select-carro-2"></select>
         </div>
       </div>
+
+      <div class="atalhos-box">
+        <span class="atalhos-titulo">Comparações populares:</span>
+        <button class="atalho-btn" data-c1="onix-ltz-turbo" data-c2="hb20-platinum-tgdi">Onix vs HB20</button>
+        <button class="atalho-btn" data-c1="tcross-comfortline-tsi" data-c2="creta-comfort-tgdi">T-Cross vs Creta</button>
+        <button class="atalho-btn" data-c1="corolla-xei-20" data-c2="civic-exl-20">Corolla vs Civic</button>
+        <button class="atalho-btn" data-c1="polo-comfortline-tsi" data-c2="argo-drive-13">Polo vs Argo</button>
+      </div>
+
       <div id="resultado-modelos" class="grid-comparacao"></div>
     </section>
 
@@ -47,6 +75,12 @@
       <div id="resultado-marcas" class="grid-comparacao"></div>
     </section>
   </main>
+
+  <footer class="rodape">
+    <div class="container">
+      Valores de referência baseados na Tabela FIPE. Dados de consumo conforme PBEV/Inmetro.
+    </div>
+  </footer>
 
   <script src="dados.js"></script>
   <script src="app.js"></script>

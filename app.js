@@ -2,6 +2,9 @@ const selectCarro1 = document.getElementById("select-carro-1");
 const selectCarro2 = document.getElementById("select-carro-2");
 const resultadoModelos = document.getElementById("resultado-modelos");
 const btnInverter = document.getElementById("btn-inverter");
+const btnCompartilhar = document.getElementById("btn-compartilhar");
+const botoesCategoria = document.querySelectorAll(".cat-btn");
+const botoesAtalho = document.querySelectorAll(".atalho-btn");
 
 const selectMarca1 = document.getElementById("select-marca-1");
 const selectMarca2 = document.getElementById("select-marca-2");
@@ -14,13 +17,36 @@ function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 }
 
-function popularSelects() {
-  CARROS.forEach((carro) => {
-    const texto = `${carro.marca} ${carro.modelo} (${carro.ano})`;
-    selectCarro1.add(new Option(texto, carro.id));
-    selectCarro2.add(new Option(texto, carro.id));
+function preencherSelectsCarros(categoria = "Todos", id1 = null, id2 = null) {
+  const filtrados = categoria === "Todos"
+    ? CARROS
+    : CARROS.filter((c) => c.categoria === categoria);
+
+  const lista1 = filtrados.length > 0 ? filtrados : CARROS;
+  const lista2 = filtrados.length >= 2 ? filtrados : CARROS;
+
+  selectCarro1.innerHTML = "";
+  selectCarro2.innerHTML = "";
+
+  lista1.forEach((carro) => {
+    selectCarro1.add(new Option(`${carro.marca} ${carro.modelo} (${carro.ano})`, carro.id));
   });
 
+  lista2.forEach((carro) => {
+    selectCarro2.add(new Option(`${carro.marca} ${carro.modelo} (${carro.ano})`, carro.id));
+  });
+
+  selectCarro1.value = lista1.some((c) => c.id === id1) ? id1 : lista1[0].id;
+
+  if (lista2.some((c) => c.id === id2) && id2 !== selectCarro1.value) {
+    selectCarro2.value = id2;
+  } else {
+    const alternativa = lista2.find((c) => c.id !== selectCarro1.value) || lista2[0];
+    selectCarro2.value = alternativa.id;
+  }
+}
+
+function iniciarDados() {
   MARCAS.forEach((marca) => {
     selectMarca1.add(new Option(marca.nome, marca.id));
     selectMarca2.add(new Option(marca.nome, marca.id));
@@ -30,18 +56,27 @@ function popularSelects() {
   const c1 = params.get("c1");
   const c2 = params.get("c2");
 
-  selectCarro1.value = CARROS.some((c) => c.id === c1) ? c1 : CARROS[0].id;
-  selectCarro2.value = CARROS.some((c) => c.id === c2) ? c2 : CARROS[1].id;
+  preencherSelectsCarros("Todos", c1, c2);
 
   selectMarca1.value = MARCAS[0].id;
   selectMarca2.value = MARCAS[1].id;
 }
 
-function atualizarUrl() {
+function atualizarSeoEUrl(carro1, carro2) {
   const url = new URL(window.location);
-  url.searchParams.set("c1", selectCarro1.value);
-  url.searchParams.set("c2", selectCarro2.value);
+  url.searchParams.set("c1", carro1.id);
+  url.searchParams.set("c2", carro2.id);
   window.history.replaceState({}, "", url);
+
+  document.title = `${carro1.marca} ${carro1.modelo} vs ${carro2.marca} ${carro2.modelo} | AutoCompara`;
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    metaDesc.setAttribute(
+      "content",
+      `Compare ${carro1.marca} ${carro1.modelo} e ${carro2.marca} ${carro2.modelo}: preço Tabela FIPE, consumo, potência e pontos positivos e negativos.`
+    );
+  }
 }
 
 function renderizarCardCarro(carro, rival) {
@@ -58,10 +93,17 @@ function renderizarCardCarro(carro, rival) {
     ? `<div class="meta-fipe">FIPE ${carro.codigoFipe} • Ref. ${carro.mesReferencia}</div>`
     : "";
 
+  const badgeCategoria = carro.categoria
+    ? `<span class="badge-cat">${carro.categoria}</span>`
+    : "";
+
   return `
     <article class="card-veiculo">
       <div class="card-header">
-        <span class="badge-marca">${carro.marca}</span>
+        <div class="badges-linha">
+          <span class="badge-marca">${carro.marca}</span>
+          ${badgeCategoria}
+        </div>
         <h2>${carro.modelo} (${carro.ano})</h2>
         <div class="preco-fipe ${ganhouPreco}">${formatarMoeda(carro.preco)}</div>
         ${infoFipe}
@@ -115,7 +157,7 @@ function renderizarComparacaoModelos() {
     renderizarCardCarro(carro1, carro2) +
     renderizarCardCarro(carro2, carro1);
 
-  atualizarUrl();
+  atualizarSeoEUrl(carro1, carro2);
 }
 
 function renderizarCardMarca(marca, rival) {
@@ -130,7 +172,9 @@ function renderizarCardMarca(marca, rival) {
   return `
     <article class="card-veiculo">
       <div class="card-header">
-        <span class="badge-marca">${marca.pais}</span>
+        <div class="badges-linha">
+          <span class="badge-marca">${marca.pais}</span>
+        </div>
         <h2>${marca.nome}</h2>
       </div>
 
@@ -185,6 +229,34 @@ btnInverter.addEventListener("click", () => {
   renderizarComparacaoModelos();
 });
 
+btnCompartilhar.addEventListener("click", () => {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const textoOriginal = btnCompartilhar.textContent;
+    btnCompartilhar.textContent = "Link copiado!";
+    setTimeout(() => {
+      btnCompartilhar.textContent = textoOriginal;
+    }, 2000);
+  });
+});
+
+botoesCategoria.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    botoesCategoria.forEach((b) => b.classList.remove("ativa"));
+    btn.classList.add("ativa");
+    preencherSelectsCarros(btn.dataset.cat);
+    renderizarComparacaoModelos();
+  });
+});
+
+botoesAtalho.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    botoesCategoria.forEach((b) => b.classList.remove("ativa"));
+    botoesCategoria[0].classList.add("ativa");
+    preencherSelectsCarros("Todos", btn.dataset.c1, btn.dataset.c2);
+    renderizarComparacaoModelos();
+  });
+});
+
 selectMarca1.addEventListener("change", renderizarComparacaoMarcas);
 selectMarca2.addEventListener("change", renderizarComparacaoMarcas);
 
@@ -198,6 +270,6 @@ botoesAba.forEach((btn) => {
   });
 });
 
-popularSelects();
+iniciarDados();
 renderizarComparacaoModelos();
 renderizarComparacaoMarcas();
