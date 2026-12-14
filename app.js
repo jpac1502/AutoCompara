@@ -428,153 +428,192 @@ function calcularSelosVitoria(carro, rival) {
   return `<div class="selos-vitoria">${selos.map((s) => `<span class="selo-destaque">✓ ${s}</span>`).join("")}</div>`;
 }
 
-function renderizarCelulaSpec(ladoClasse, rowIdx, label, valor, venceu = false) {
-  return `
-    <div class="celula-comp ${ladoClasse} row-spec ${venceu ? "vencedor" : ""}" style="--row: ${rowIdx}">
-      <span class="spec-label">${label}</span>
-      <span class="spec-valor">${valor}</span>
-    </div>
-  `;
-}
-
-function renderizarColunaVeiculoAlinhada(carro, rival, ladoClasse, rotuloLado) {
+function renderizarTopoVeiculo(carro, rival, ladoClasse, rotuloLado) {
   const ganhouPreco = carro.preco < rival.preco ? "vencedor" : "";
   const infoFipe = carro.codigoFipe
     ? `<div class="meta-fipe">FIPE ${carro.codigoFipe} • Ref. ${carro.mesReferencia}</div>`
     : "";
 
-  let r = 1;
-  let html = "";
-
-  html += `
-    <div class="celula-comp ${ladoClasse} row-topo" style="--row: ${r++}">
-      <div class="card-topo-linha1">
-        <div class="badges-linha">
-          <span class="badge-marca">${carro.marca}</span>
-          <span class="badge-prop ${classePropulsao(carro.propulsao)}">${carro.propulsao}</span>
-          <span class="badge-cat">${carro.categoria}</span>
+  return `
+    <div class="comp-col-topo ${ladoClasse}">
+      <div>
+        <div class="card-topo-linha1">
+          <div class="badges-linha">
+            <span class="badge-marca">${carro.marca}</span>
+            <span class="badge-prop ${classePropulsao(carro.propulsao)}">${carro.propulsao}</span>
+            <span class="badge-cat">${carro.categoria}</span>
+          </div>
+          <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
         </div>
-        <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
+        <h2 class="veiculo-titulo">${carro.modelo}</h2>
+        <div class="veiculo-subtitulo-ano">Ano ${carro.ano}</div>
       </div>
-      <h2 class="veiculo-titulo">${carro.modelo}</h2>
-      <div class="veiculo-subtitulo-ano">Ano ${carro.ano}</div>
-    </div>
-  `;
 
-  html += `
-    <div class="celula-comp ${ladoClasse} row-preco" style="--row: ${r++}">
-      <div class="preco-fipe-bloco ${ganhouPreco}">
-        <div>
-          <span class="preco-fipe-label">Preço Tabela FIPE</span>
-          <span class="preco-fipe-valor">${formatarMoeda(carro.preco)}</span>
+      <div>
+        <div class="preco-fipe-bloco ${ganhouPreco}">
+          <div>
+            <span class="preco-fipe-label">Preço Tabela FIPE</span>
+            <span class="preco-fipe-valor">${formatarMoeda(carro.preco)}</span>
+          </div>
+          ${infoFipe}
         </div>
-        ${infoFipe}
+        ${calcularSelosVitoria(carro, rival)}
       </div>
-      ${calcularSelosVitoria(carro, rival)}
     </div>
   `;
+}
 
-  html += `
-    <div class="celula-comp ${ladoClasse} row-subbarra" style="--row: ${r++}">
-      Ficha Técnica
-    </div>
+function renderizarLinhaTabela(label1, valor1, vence1, label2, valor2, vence2) {
+  return `
+    <tr>
+      <td class="v1 ${vence1 ? "vencedor" : ""}">
+        <div class="spec-linha">
+          <span class="spec-label">${label1}</span>
+          <span class="spec-valor">${valor1}</span>
+        </div>
+      </td>
+      <td class="v2 ${vence2 ? "vencedor" : ""}">
+        <div class="spec-linha">
+          <span class="spec-label">${label2}</span>
+          <span class="spec-valor">${valor2}</span>
+        </div>
+      </td>
+    </tr>
   `;
+}
 
-  html += renderizarCelulaSpec(ladoClasse, r++, "Motorização", carro.motor, false);
-  html += renderizarCelulaSpec(ladoClasse, r++, "Potência", `${carro.potencia} cv`, carro.potencia > rival.potencia);
-  html += renderizarCelulaSpec(ladoClasse, r++, "Câmbio", carro.cambio, false);
+function renderizarLinhasTabelaModelos(c1, c2) {
+  let linhas = "";
 
-  if (carro.propulsao === "Elétrico") {
-    const ganhouAut = rival.propulsao === "Elétrico" && carro.autonomiaInmetro > rival.autonomiaInmetro;
-    const ganhouBat = rival.propulsao === "Elétrico" && carro.bateriaKwh > rival.bateriaKwh;
-    html += renderizarCelulaSpec(ladoClasse, r++, "Autonomia (Inmetro)", `${carro.autonomiaInmetro} km`, ganhouAut);
-    html += renderizarCelulaSpec(ladoClasse, r++, "Capacidade da Bateria", `${carro.bateriaKwh} kWh`, ganhouBat);
-  } else {
-    const ganhouCidade = rival.propulsao !== "Elétrico" && carro.consumoCidade > rival.consumoCidade;
-    const ganhouEstrada = rival.propulsao !== "Elétrico" && carro.consumoEstrada > rival.consumoEstrada;
-    html += renderizarCelulaSpec(ladoClasse, r++, "Consumo Cidade (Gas.)", `${carro.consumoCidade} km/l`, ganhouCidade);
-    html += renderizarCelulaSpec(ladoClasse, r++, "Consumo Estrada (Gas.)", `${carro.consumoEstrada} km/l`, ganhouEstrada);
-  }
+  linhas += renderizarLinhaTabela("Motorização", c1.motor, false, "Motorização", c2.motor, false);
+  linhas += renderizarLinhaTabela(
+    "Potência",
+    `${c1.potencia} cv`,
+    c1.potencia > c2.potencia,
+    "Potência",
+    `${c2.potencia} cv`,
+    c2.potencia > c1.potencia
+  );
+  linhas += renderizarLinhaTabela("Câmbio", c1.cambio, false, "Câmbio", c2.cambio, false);
 
-  if (carro.autonomiaEletrica || rival.autonomiaEletrica) {
-    const ganhouAutEl = Boolean(
-      carro.autonomiaEletrica &&
-      rival.autonomiaEletrica &&
-      carro.autonomiaEletrica > rival.autonomiaEletrica
+  const ev1 = c1.propulsao === "Elétrico";
+  const ev2 = c2.propulsao === "Elétrico";
+
+  const ef1Label1 = ev1 ? "Autonomia (Inmetro)" : "Consumo Cidade (Gas.)";
+  const ef1Valor1 = ev1 ? `${c1.autonomiaInmetro} km` : `${c1.consumoCidade} km/l`;
+  const ef1Label2 = ev2 ? "Autonomia (Inmetro)" : "Consumo Cidade (Gas.)";
+  const ef1Valor2 = ev2 ? `${c2.autonomiaInmetro} km` : `${c2.consumoCidade} km/l`;
+
+  const venceEf1A = ev1 && ev2 ? c1.autonomiaInmetro > c2.autonomiaInmetro : (!ev1 && !ev2 ? c1.consumoCidade > c2.consumoCidade : false);
+  const venceEf1B = ev1 && ev2 ? c2.autonomiaInmetro > c1.autonomiaInmetro : (!ev1 && !ev2 ? c2.consumoCidade > c1.consumoCidade : false);
+
+  linhas += renderizarLinhaTabela(ef1Label1, ef1Valor1, venceEf1A, ef1Label2, ef1Valor2, venceEf1B);
+
+  const ef2Label1 = ev1 ? "Capacidade da Bateria" : "Consumo Estrada (Gas.)";
+  const ef2Valor1 = ev1 ? `${c1.bateriaKwh} kWh` : `${c1.consumoEstrada} km/l`;
+  const ef2Label2 = ev2 ? "Capacidade da Bateria" : "Consumo Estrada (Gas.)";
+  const ef2Valor2 = ev2 ? `${c2.bateriaKwh} kWh` : `${c2.consumoEstrada} km/l`;
+
+  const venceEf2A = ev1 && ev2 ? c1.bateriaKwh > c2.bateriaKwh : (!ev1 && !ev2 ? c1.consumoEstrada > c2.consumoEstrada : false);
+  const venceEf2B = ev1 && ev2 ? c2.bateriaKwh > c1.bateriaKwh : (!ev1 && !ev2 ? c2.consumoEstrada > c1.consumoEstrada : false);
+
+  linhas += renderizarLinhaTabela(ef2Label1, ef2Valor1, venceEf2A, ef2Label2, ef2Valor2, venceEf2B);
+
+  if (c1.autonomiaEletrica || c2.autonomiaEletrica) {
+    const valModEl1 = c1.autonomiaEletrica ? `${c1.autonomiaEletrica} km` : (ev1 ? "100% Elétrico" : "Não possui");
+    const valModEl2 = c2.autonomiaEletrica ? `${c2.autonomiaEletrica} km` : (ev2 ? "100% Elétrico" : "Não possui");
+    const venceMod1 = Boolean(c1.autonomiaEletrica && c2.autonomiaEletrica && c1.autonomiaEletrica > c2.autonomiaEletrica);
+    const venceMod2 = Boolean(c1.autonomiaEletrica && c2.autonomiaEletrica && c2.autonomiaEletrica > c1.autonomiaEletrica);
+
+    linhas += renderizarLinhaTabela(
+      "Autonomia Modo Elétrico",
+      valModEl1,
+      venceMod1,
+      "Autonomia Modo Elétrico",
+      valModEl2,
+      venceMod2
     );
-    const valorModoEl = carro.autonomiaEletrica
-      ? `${carro.autonomiaEletrica} km`
-      : carro.propulsao === "Elétrico"
-        ? "100% Elétrico"
-        : "Não possui";
-    html += renderizarCelulaSpec(ladoClasse, r++, "Autonomia Modo Elétrico", valorModoEl, ganhouAutEl);
   }
 
-  html += renderizarCelulaSpec(ladoClasse, r++, "Porta-malas / Caçamba", `${carro.portaMalas} litros`, carro.portaMalas > rival.portaMalas);
+  linhas += renderizarLinhaTabela(
+    "Porta-malas / Caçamba",
+    `${c1.portaMalas} litros`,
+    c1.portaMalas > c2.portaMalas,
+    "Porta-malas / Caçamba",
+    `${c2.portaMalas} litros`,
+    c2.portaMalas > c1.portaMalas
+  );
 
-  const listaPositivos = carro.positivos.map((item) => `<li>+ ${item}</li>`).join("");
-  const listaNegativos = carro.negativos.map((item) => `<li>- ${item}</li>`).join("");
+  return linhas;
+}
 
-  html += `
-    <div class="celula-comp ${ladoClasse} row-positivos" style="--row: ${r++}">
+function renderizarColunaAnalise(titulo, positivos, negativos, ladoClasse) {
+  const listaPos = positivos.map((item) => `<li>+ ${item}</li>`).join("");
+  const listaNeg = negativos.map((item) => `<li>- ${item}</li>`).join("");
+
+  return `
+    <div class="comp-col-analise ${ladoClasse}">
+      <div class="analise-subtitulo-veiculo">${titulo}</div>
       <div class="bloco-pontos positivos">
         <h3>Pontos Positivos</h3>
-        <ul class="lista-pontos">${listaPositivos}</ul>
+        <ul class="lista-pontos">${listaPos}</ul>
       </div>
-    </div>
-  `;
-
-  html += `
-    <div class="celula-comp ${ladoClasse} row-negativos" style="--row: ${r++}">
       <div class="bloco-pontos negativos">
         <h3>Pontos Negativos / Atenção</h3>
-        <ul class="lista-pontos">${listaNegativos}</ul>
+        <ul class="lista-pontos">${listaNeg}</ul>
       </div>
     </div>
   `;
-
-  return html;
 }
 
 function renderizarComparacaoModelos() {
-  const carro1 = CATALOGO.find((c) => c.id === lados[1].spec.value) || CATALOGO[0];
-  const carro2 = CATALOGO.find((c) => c.id === lados[2].spec.value) || CATALOGO[1];
+  const c1 = CATALOGO.find((c) => c.id === lados[1].spec.value) || CATALOGO[0];
+  const c2 = CATALOGO.find((c) => c.id === lados[2].spec.value) || CATALOGO[1];
 
   resultadoModelos.innerHTML = `
-    <div class="grid-comparacao" id="bloco-placar">
-      ${renderizarColunaVeiculoAlinhada(carro1, carro2, "v1", "Veículo 1")}
-      ${renderizarColunaVeiculoAlinhada(carro2, carro1, "v2", "Veículo 2")}
+    <div class="card-comparacao-unificado" id="bloco-placar">
+      <div class="comp-cabecalho-duplo">
+        ${renderizarTopoVeiculo(c1, c2, "v1", "Veículo 1")}
+        ${renderizarTopoVeiculo(c2, c1, "v2", "Veículo 2")}
+      </div>
+
+      <div class="comp-faixa-secao">Ficha Técnica</div>
+
+      <table class="tabela-comparacao">
+        <tbody>
+          ${renderizarLinhasTabelaModelos(c1, c2)}
+        </tbody>
+      </table>
+
+      <div class="comp-faixa-secao">Pontos Positivos e Atenção</div>
+
+      <div class="comp-analise-dupla">
+        ${renderizarColunaAnalise(`${c1.marca} ${c1.modelo} (${c1.ano})`, c1.positivos, c1.negativos, "v1")}
+        ${renderizarColunaAnalise(`${c2.marca} ${c2.modelo} (${c2.ano})`, c2.positivos, c2.negativos, "v2")}
+      </div>
     </div>
   `;
 
-  atualizarSeoEUrl(carro1, carro2);
+  atualizarSeoEUrl(c1, c2);
 }
 
-function renderizarColunaMarcaAlinhada(marca, rival, ladoClasse, rotuloLado) {
+function renderizarTopoMarca(marca, rival, ladoClasse, rotuloLado) {
   const mediaMarca = ((marca.manutencaoNota + marca.revendaNota + marca.redeNota + marca.posVendaNota) / 4).toFixed(1);
   const mediaRival = ((rival.manutencaoNota + rival.revendaNota + rival.redeNota + rival.posVendaNota) / 4).toFixed(1);
   const venceuGeral = Number(mediaMarca) > Number(mediaRival) ? "vencedor" : "";
 
-  const listaPositivos = marca.positivos.map((item) => `<li>+ ${item}</li>`).join("");
-  const listaNegativos = marca.negativos.map((item) => `<li>- ${item}</li>`).join("");
-
-  let r = 1;
-  let html = "";
-
-  html += `
-    <div class="celula-comp ${ladoClasse} row-topo" style="--row: ${r++}">
-      <div class="card-topo-linha1">
-        <div class="badges-linha">
-          <span class="badge-marca">${marca.pais}</span>
+  return `
+    <div class="comp-col-topo ${ladoClasse}">
+      <div>
+        <div class="card-topo-linha1">
+          <div class="badges-linha">
+            <span class="badge-marca">${marca.pais}</span>
+          </div>
+          <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
         </div>
-        <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
+        <h2 class="veiculo-titulo">${marca.nome}</h2>
       </div>
-      <h2 class="veiculo-titulo">${marca.nome}</h2>
-    </div>
-  `;
 
-  html += `
-    <div class="celula-comp ${ladoClasse} row-preco" style="--row: ${r++}">
       <div class="preco-fipe-bloco ${venceuGeral}">
         <div>
           <span class="preco-fipe-label">Média Geral AutoCompara</span>
@@ -583,47 +622,37 @@ function renderizarColunaMarcaAlinhada(marca, rival, ladoClasse, rotuloLado) {
       </div>
     </div>
   `;
-
-  html += `
-    <div class="celula-comp ${ladoClasse} row-subbarra" style="--row: ${r++}">
-      Avaliação de Mercado
-    </div>
-  `;
-
-  html += renderizarCelulaSpec(ladoClasse, r++, `Manutenção (${marca.manutencaoNota}/10)`, marca.manutencaoTexto, marca.manutencaoNota > rival.manutencaoNota);
-  html += renderizarCelulaSpec(ladoClasse, r++, `Revenda (${marca.revendaNota}/10)`, marca.revendaTexto, marca.revendaNota > rival.revendaNota);
-  html += renderizarCelulaSpec(ladoClasse, r++, `Rede (${marca.redeNota}/10)`, marca.redeTexto, marca.redeNota > rival.redeNota);
-  html += renderizarCelulaSpec(ladoClasse, r++, `Pós-venda (${marca.posVendaNota}/10)`, marca.posVendaTexto, marca.posVendaNota > rival.posVendaNota);
-
-  html += `
-    <div class="celula-comp ${ladoClasse} row-positivos" style="--row: ${r++}">
-      <div class="bloco-pontos positivos">
-        <h3>Pontos Fortes da Marca</h3>
-        <ul class="lista-pontos">${listaPositivos}</ul>
-      </div>
-    </div>
-  `;
-
-  html += `
-    <div class="celula-comp ${ladoClasse} row-negativos" style="--row: ${r++}">
-      <div class="bloco-pontos negativos">
-        <h3>Pontos Fracos da Marca</h3>
-        <ul class="lista-pontos">${listaNegativos}</ul>
-      </div>
-    </div>
-  `;
-
-  return html;
 }
 
 function renderizarComparacaoMarcas() {
   const m1 = MARCAS.find((m) => m.id === selectMarca1.value);
   const m2 = MARCAS.find((m) => m.id === selectMarca2.value);
 
+  const linhas =
+    renderizarLinhaTabela(`Manutenção (${m1.manutencaoNota}/10)`, m1.manutencaoTexto, m1.manutencaoNota > m2.manutencaoNota, `Manutenção (${m2.manutencaoNota}/10)`, m2.manutencaoTexto, m2.manutencaoNota > m1.manutencaoNota) +
+    renderizarLinhaTabela(`Revenda (${m1.revendaNota}/10)`, m1.revendaTexto, m1.revendaNota > m2.revendaNota, `Revenda (${m2.revendaNota}/10)`, m2.revendaTexto, m2.revendaNota > m1.revendaNota) +
+    renderizarLinhaTabela(`Rede (${m1.redeNota}/10)`, m1.redeTexto, m1.redeNota > m2.redeNota, `Rede (${m2.redeNota}/10)`, m2.redeTexto, m2.redeNota > m1.redeNota) +
+    renderizarLinhaTabela(`Pós-venda (${m1.posVendaNota}/10)`, m1.posVendaTexto, m1.posVendaNota > m2.posVendaNota, `Pós-venda (${m2.posVendaNota}/10)`, m2.posVendaTexto, m2.posVendaNota > m1.posVendaNota);
+
   resultadoMarcas.innerHTML = `
-    <div class="grid-comparacao">
-      ${renderizarColunaMarcaAlinhada(m1, m2, "v1", "Montadora 1")}
-      ${renderizarColunaMarcaAlinhada(m2, m1, "v2", "Montadora 2")}
+    <div class="card-comparacao-unificado">
+      <div class="comp-cabecalho-duplo">
+        ${renderizarTopoMarca(m1, m2, "v1", "Montadora 1")}
+        ${renderizarTopoMarca(m2, m1, "v2", "Montadora 2")}
+      </div>
+
+      <div class="comp-faixa-secao">Avaliação de Mercado</div>
+
+      <table class="tabela-comparacao">
+        <tbody>${linhas}</tbody>
+      </table>
+
+      <div class="comp-faixa-secao">Pontos Fortes e Fracos</div>
+
+      <div class="comp-analise-dupla">
+        ${renderizarColunaAnalise(m1.nome, m1.positivos, m1.negativos, "v1")}
+        ${renderizarColunaAnalise(m2.nome, m2.positivos, m2.negativos, "v2")}
+      </div>
     </div>
   `;
 }
