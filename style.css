@@ -9,6 +9,8 @@
   --verde-bg: #dcfce7;
   --vermelho: #dc2626;
   --vermelho-bg: #fee2e2;
+  --teal: #0d9488;
+  --teal-bg: #ccfbf1;
 }
 
 * {
@@ -96,36 +98,80 @@ main.container {
   display: block;
 }
 
-.barra-filtros {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+.painel-filtros {
+  background: var(--card);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 14px 18px;
   margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.categorias {
+.grupo-filtro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtro-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--texto-sec);
+  min-width: 74px;
+}
+
+.filtros-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
+.prop-btn,
 .cat-btn {
-  padding: 6px 12px;
+  padding: 5px 12px;
   border: 1px solid var(--borda);
-  background: var(--card);
+  background: var(--bg);
   color: var(--texto-sec);
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
 
+.prop-btn.ativa,
 .cat-btn.ativa {
   background: var(--texto);
   color: #ffffff;
   border-color: var(--texto);
+}
+
+.prop-btn.prop-eletrico.ativa {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.prop-btn.prop-hibrido.ativa {
+  background: var(--primaria);
+  border-color: var(--primaria);
+}
+
+.barra-status-filtro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--borda);
+}
+
+.contador-modelos {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texto-sec);
 }
 
 .seletores-box {
@@ -157,7 +203,7 @@ select {
   padding: 10px 12px;
   border: 1px solid var(--borda);
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   background: #ffffff;
   color: var(--texto);
 }
@@ -178,9 +224,9 @@ select {
 }
 
 .btn-link {
-  background: var(--card);
-  font-size: 0.85rem;
-  padding: 7px 12px;
+  background: var(--bg);
+  font-size: 0.8rem;
+  padding: 6px 12px;
 }
 
 .atalhos-box {
@@ -203,7 +249,7 @@ select {
   background: var(--card);
   color: var(--primaria);
   border-radius: 6px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -234,6 +280,7 @@ select {
 
 .badges-linha {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 6px;
 }
@@ -259,8 +306,31 @@ select {
   border-radius: 4px;
 }
 
+.badge-prop {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.badge-prop.eletrico {
+  background: var(--teal-bg);
+  color: var(--teal);
+}
+
+.badge-prop.hibrido {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.badge-prop.combustao {
+  background: var(--bg);
+  color: var(--texto-sec);
+}
+
 .card-header h2 {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
 }
 
 .preco-fipe {
@@ -286,9 +356,10 @@ select {
 .lista-specs li {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   padding: 8px 10px;
   border-bottom: 1px solid var(--borda);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .spec-label {
@@ -297,6 +368,7 @@ select {
 
 .spec-valor {
   font-weight: 600;
+  text-align: right;
 }
 
 .vencedor {
@@ -330,7 +402,7 @@ select {
 }
 
 .lista-pontos li {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   padding: 8px 12px;
   border-radius: 6px;
 }

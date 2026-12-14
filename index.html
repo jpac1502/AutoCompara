@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoCompara | Comparador de Carros, Tabela FIPE, Prós e Contras</title>
-  <meta name="description" content="Compare carros lado a lado com preços da Tabela FIPE, consumo, potência, pontos positivos, pontos negativos e avaliação entre marcas.">
+  <title>AutoCompara | Comparador de Carros Elétricos, Híbridos e Combustão</title>
+  <meta name="description" content="Compare mais de 100 carros elétricos, híbridos e a combustão lado a lado com preços da Tabela FIPE, autonomia, consumo, pontos positivos e negativos.">
   <meta property="og:title" content="AutoCompara | Comparador de Carros e Marcas">
-  <meta property="og:description" content="Compare ficha técnica, preço FIPE, consumo e pontos positivos e negativos de carros e montadoras.">
+  <meta property="og:description" content="Compare ficha técnica, preço FIPE, autonomia, consumo e pontos positivos e negativos de carros e montadoras.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://jpac1502.github.io/AutoCompara/">
   <link rel="stylesheet" href="style.css">
@@ -27,15 +27,33 @@
 
   <main class="container">
     <section id="secao-modelos" class="secao ativa">
-      <div class="barra-filtros">
-        <div class="categorias" id="filtros-categoria">
-          <button class="cat-btn ativa" data-cat="Todos">Todos</button>
-          <button class="cat-btn" data-cat="Hatch">Hatches</button>
-          <button class="cat-btn" data-cat="Sedan">Sedans</button>
-          <button class="cat-btn" data-cat="SUV">SUVs</button>
-          <button class="cat-btn" data-cat="Picape">Picapes</button>
+      <div class="painel-filtros">
+        <div class="grupo-filtro">
+          <span class="filtro-label">Propulsão:</span>
+          <div class="filtros-pills" id="filtros-propulsao">
+            <button class="prop-btn ativa" data-prop="Todos">Todos</button>
+            <button class="prop-btn prop-eletrico" data-prop="Elétrico">Elétrico</button>
+            <button class="prop-btn prop-hibrido" data-prop="Híbrido">Híbrido</button>
+            <button class="prop-btn" data-prop="Combustão">Combustão</button>
+          </div>
         </div>
-        <button id="btn-compartilhar" class="btn-secundario btn-link">Copiar link da comparação</button>
+
+        <div class="grupo-filtro">
+          <span class="filtro-label">Categoria:</span>
+          <div class="filtros-pills" id="filtros-categoria">
+            <button class="cat-btn ativa" data-cat="Todos">Todos</button>
+            <button class="cat-btn" data-cat="Hatch">Hatches</button>
+            <button class="cat-btn" data-cat="Sedan">Sedans</button>
+            <button class="cat-btn" data-cat="SUV">SUVs</button>
+            <button class="cat-btn" data-cat="Picape">Picapes</button>
+            <button class="cat-btn" data-cat="Esportivo">Esportivos</button>
+          </div>
+        </div>
+
+        <div class="barra-status-filtro">
+          <span id="contador-modelos" class="contador-modelos"></span>
+          <button id="btn-compartilhar" class="btn-secundario btn-link">Copiar link da comparação</button>
+        </div>
       </div>
 
       <div class="seletores-box">
@@ -52,10 +70,11 @@
 
       <div class="atalhos-box">
         <span class="atalhos-titulo">Comparações populares:</span>
+        <button class="atalho-btn" data-c1="byd-dolphin-mini" data-c2="renault-kwid-etech">Dolphin Mini vs Kwid E-Tech</button>
+        <button class="atalho-btn" data-c1="byd-dolphin-gs" data-c2="gwm-ora-03-skin">Dolphin vs Ora 03</button>
+        <button class="atalho-btn" data-c1="byd-song-plus" data-c2="gwm-haval-h6-phev19">Song Plus vs Haval H6</button>
+        <button class="atalho-btn" data-c1="toyota-corolla-cross-hybrid" data-c2="byd-song-pro-gs">Corolla Cross Hybrid vs Song Pro</button>
         <button class="atalho-btn" data-c1="onix-ltz-turbo" data-c2="hb20-platinum-tgdi">Onix vs HB20</button>
-        <button class="atalho-btn" data-c1="tcross-comfortline-tsi" data-c2="creta-comfort-tgdi">T-Cross vs Creta</button>
-        <button class="atalho-btn" data-c1="corolla-xei-20" data-c2="civic-exl-20">Corolla vs Civic</button>
-        <button class="atalho-btn" data-c1="polo-comfortline-tsi" data-c2="argo-drive-13">Polo vs Argo</button>
       </div>
 
       <div id="resultado-modelos" class="grid-comparacao"></div>
@@ -78,7 +97,7 @@
 
   <footer class="rodape">
     <div class="container">
-      Valores de referência baseados na Tabela FIPE. Dados de consumo conforme PBEV/Inmetro.
+      Valores de referência baseados na Tabela FIPE. Autonomia e consumo conforme PBEV/Inmetro.
     </div>
   </footer>
 

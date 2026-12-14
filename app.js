@@ -3,6 +3,9 @@ const selectCarro2 = document.getElementById("select-carro-2");
 const resultadoModelos = document.getElementById("resultado-modelos");
 const btnInverter = document.getElementById("btn-inverter");
 const btnCompartilhar = document.getElementById("btn-compartilhar");
+const contadorModelos = document.getElementById("contador-modelos");
+
+const botoesPropulsao = document.querySelectorAll(".prop-btn");
 const botoesCategoria = document.querySelectorAll(".cat-btn");
 const botoesAtalho = document.querySelectorAll(".atalho-btn");
 
@@ -13,35 +16,40 @@ const resultadoMarcas = document.getElementById("resultado-marcas");
 const botoesAba = document.querySelectorAll(".aba-btn");
 const secoes = document.querySelectorAll(".secao");
 
+let propulsaoAtual = "Todos";
+let categoriaAtual = "Todos";
+
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 }
 
-function preencherSelectsCarros(categoria = "Todos", id1 = null, id2 = null) {
-  const filtrados = categoria === "Todos"
-    ? CARROS
-    : CARROS.filter((c) => c.categoria === categoria);
+function preencherSelectsCarros(id1 = null, id2 = null) {
+  const filtrados = CARROS.filter((c) => {
+    const okProp = propulsaoAtual === "Todos" || c.propulsao === propulsaoAtual;
+    const okCat = categoriaAtual === "Todos" || c.categoria === categoriaAtual;
+    return okProp && okCat;
+  });
 
-  const lista1 = filtrados.length > 0 ? filtrados : CARROS;
-  const lista2 = filtrados.length >= 2 ? filtrados : CARROS;
+  const lista = filtrados.length >= 2 ? filtrados : CARROS;
+  contadorModelos.textContent = filtrados.length >= 2
+    ? `Exibindo ${filtrados.length} modelos`
+    : `Menos de 2 modelos nessa combinação — exibindo catálogo completo (${CARROS.length})`;
 
   selectCarro1.innerHTML = "";
   selectCarro2.innerHTML = "";
 
-  lista1.forEach((carro) => {
-    selectCarro1.add(new Option(`${carro.marca} ${carro.modelo} (${carro.ano})`, carro.id));
+  lista.forEach((carro) => {
+    const rotulo = `${carro.marca} ${carro.modelo} (${carro.ano}) • ${carro.propulsao}`;
+    selectCarro1.add(new Option(rotulo, carro.id));
+    selectCarro2.add(new Option(rotulo, carro.id));
   });
 
-  lista2.forEach((carro) => {
-    selectCarro2.add(new Option(`${carro.marca} ${carro.modelo} (${carro.ano})`, carro.id));
-  });
+  selectCarro1.value = lista.some((c) => c.id === id1) ? id1 : lista[0].id;
 
-  selectCarro1.value = lista1.some((c) => c.id === id1) ? id1 : lista1[0].id;
-
-  if (lista2.some((c) => c.id === id2) && id2 !== selectCarro1.value) {
+  if (lista.some((c) => c.id === id2) && id2 !== selectCarro1.value) {
     selectCarro2.value = id2;
   } else {
-    const alternativa = lista2.find((c) => c.id !== selectCarro1.value) || lista2[0];
+    const alternativa = lista.find((c) => c.id !== selectCarro1.value) || lista[0];
     selectCarro2.value = alternativa.id;
   }
 }
@@ -56,7 +64,7 @@ function iniciarDados() {
   const c1 = params.get("c1");
   const c2 = params.get("c2");
 
-  preencherSelectsCarros("Todos", c1, c2);
+  preencherSelectsCarros(c1, c2);
 
   selectMarca1.value = MARCAS[0].id;
   selectMarca2.value = MARCAS[1].id;
@@ -74,16 +82,57 @@ function atualizarSeoEUrl(carro1, carro2) {
   if (metaDesc) {
     metaDesc.setAttribute(
       "content",
-      `Compare ${carro1.marca} ${carro1.modelo} e ${carro2.marca} ${carro2.modelo}: preço Tabela FIPE, consumo, potência e pontos positivos e negativos.`
+      `Compare ${carro1.marca} ${carro1.modelo} e ${carro2.marca} ${carro2.modelo}: preço Tabela FIPE, autonomia/consumo, potência e pontos positivos e negativos.`
     );
   }
+}
+
+function classePropulsao(propulsao) {
+  if (propulsao === "Elétrico") return "eletrico";
+  if (propulsao === "Híbrido") return "hibrido";
+  return "combustao";
+}
+
+function renderizarLinhasEficiencia(carro, rival) {
+  if (carro.propulsao === "Elétrico") {
+    const ganhouAut = rival.propulsao === "Elétrico" && carro.autonomiaInmetro > rival.autonomiaInmetro ? "vencedor" : "";
+    const ganhouBat = rival.propulsao === "Elétrico" && carro.bateriaKwh > rival.bateriaKwh ? "vencedor" : "";
+
+    return `
+      <li class="${ganhouAut}">
+        <span class="spec-label">Autonomia (Inmetro)</span>
+        <span class="spec-valor">${carro.autonomiaInmetro} km</span>
+      </li>
+      <li class="${ganhouBat}">
+        <span class="spec-label">Capacidade da Bateria</span>
+        <span class="spec-valor">${carro.bateriaKwh} kWh</span>
+      </li>
+    `;
+  }
+
+  const ganhouCidade = rival.propulsao !== "Elétrico" && carro.consumoCidade > rival.consumoCidade ? "vencedor" : "";
+  const ganhouEstrada = rival.propulsao !== "Elétrico" && carro.consumoEstrada > rival.consumoEstrada ? "vencedor" : "";
+
+  const linhaAutEletrica = carro.autonomiaEletrica
+    ? `<li><span class="spec-label">Autonomia Modo Elétrico</span><span class="spec-valor">${carro.autonomiaEletrica} km</span></li>`
+    : "";
+
+  return `
+    <li class="${ganhouCidade}">
+      <span class="spec-label">Consumo Cidade (Gas.)</span>
+      <span class="spec-valor">${carro.consumoCidade} km/l</span>
+    </li>
+    <li class="${ganhouEstrada}">
+      <span class="spec-label">Consumo Estrada (Gas.)</span>
+      <span class="spec-valor">${carro.consumoEstrada} km/l</span>
+    </li>
+    ${linhaAutEletrica}
+  `;
 }
 
 function renderizarCardCarro(carro, rival) {
   const ganhouPreco = carro.preco < rival.preco ? "vencedor" : "";
   const ganhouPotencia = carro.potencia > rival.potencia ? "vencedor" : "";
-  const ganhouCidade = carro.consumoCidade > rival.consumoCidade ? "vencedor" : "";
-  const ganhouEstrada = carro.consumoEstrada > rival.consumoEstrada ? "vencedor" : "";
   const ganhouMala = carro.portaMalas > rival.portaMalas ? "vencedor" : "";
 
   const listaPositivos = carro.positivos.map((item) => `<li>+ ${item}</li>`).join("");
@@ -93,16 +142,13 @@ function renderizarCardCarro(carro, rival) {
     ? `<div class="meta-fipe">FIPE ${carro.codigoFipe} • Ref. ${carro.mesReferencia}</div>`
     : "";
 
-  const badgeCategoria = carro.categoria
-    ? `<span class="badge-cat">${carro.categoria}</span>`
-    : "";
-
   return `
     <article class="card-veiculo">
       <div class="card-header">
         <div class="badges-linha">
           <span class="badge-marca">${carro.marca}</span>
-          ${badgeCategoria}
+          <span class="badge-prop ${classePropulsao(carro.propulsao)}">${carro.propulsao}</span>
+          <span class="badge-cat">${carro.categoria}</span>
         </div>
         <h2>${carro.modelo} (${carro.ano})</h2>
         <div class="preco-fipe ${ganhouPreco}">${formatarMoeda(carro.preco)}</div>
@@ -111,7 +157,7 @@ function renderizarCardCarro(carro, rival) {
 
       <ul class="lista-specs">
         <li>
-          <span class="spec-label">Motor</span>
+          <span class="spec-label">Motorização</span>
           <span class="spec-valor">${carro.motor}</span>
         </li>
         <li class="${ganhouPotencia}">
@@ -122,16 +168,9 @@ function renderizarCardCarro(carro, rival) {
           <span class="spec-label">Câmbio</span>
           <span class="spec-valor">${carro.cambio}</span>
         </li>
-        <li class="${ganhouCidade}">
-          <span class="spec-label">Consumo Cidade (Gas.)</span>
-          <span class="spec-valor">${carro.consumoCidade} km/l</span>
-        </li>
-        <li class="${ganhouEstrada}">
-          <span class="spec-label">Consumo Estrada (Gas.)</span>
-          <span class="spec-valor">${carro.consumoEstrada} km/l</span>
-        </li>
+        ${renderizarLinhasEficiencia(carro, rival)}
         <li class="${ganhouMala}">
-          <span class="spec-label">Porta-malas</span>
+          <span class="spec-label">Porta-malas / Caçamba</span>
           <span class="spec-valor">${carro.portaMalas} litros</span>
         </li>
       </ul>
@@ -239,20 +278,37 @@ btnCompartilhar.addEventListener("click", () => {
   });
 });
 
+botoesPropulsao.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    botoesPropulsao.forEach((b) => b.classList.remove("ativa"));
+    btn.classList.add("ativa");
+    propulsaoAtual = btn.dataset.prop;
+    preencherSelectsCarros();
+    renderizarComparacaoModelos();
+  });
+});
+
 botoesCategoria.forEach((btn) => {
   btn.addEventListener("click", () => {
     botoesCategoria.forEach((b) => b.classList.remove("ativa"));
     btn.classList.add("ativa");
-    preencherSelectsCarros(btn.dataset.cat);
+    categoriaAtual = btn.dataset.cat;
+    preencherSelectsCarros();
     renderizarComparacaoModelos();
   });
 });
 
 botoesAtalho.forEach((btn) => {
   btn.addEventListener("click", () => {
+    botoesPropulsao.forEach((b) => b.classList.remove("ativa"));
+    botoesPropulsao[0].classList.add("ativa");
+    propulsaoAtual = "Todos";
+
     botoesCategoria.forEach((b) => b.classList.remove("ativa"));
     botoesCategoria[0].classList.add("ativa");
-    preencherSelectsCarros("Todos", btn.dataset.c1, btn.dataset.c2);
+    categoriaAtual = "Todos";
+
+    preencherSelectsCarros(btn.dataset.c1, btn.dataset.c2);
     renderizarComparacaoModelos();
   });
 });
