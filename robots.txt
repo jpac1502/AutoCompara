@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jpac1502.github.io/AutoCompara/sitemap.xml

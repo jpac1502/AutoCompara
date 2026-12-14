@@ -7,6 +7,28 @@ const CARROS = [
     "modelo": "Onix LTZ 1.0 Turbo",
     "ano": 2023,
     "preco": 76737,
+    "precosPorAno": {
+      "2023": {
+        "preco": 76737,
+        "codigoFipe": "004515-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 68577,
+        "codigoFipe": "004515-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2021": {
+        "preco": 66534,
+        "codigoFipe": "004515-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2020": {
+        "preco": 64480,
+        "codigoFipe": "004515-2",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "chevrolet",
       "palavras": [
@@ -49,6 +71,24 @@ const CARROS = [
     "modelo": "HB20 Platinum 1.0 TGDI",
     "ano": 2023,
     "preco": 82667,
+    "precosPorAno": {
+      "2023": {
+        "preco": 82667,
+        "codigoFipe": "015209-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 75082,
+        "codigoFipe": "015209-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2021": {
+        "preco": 76800
+      },
+      "2020": {
+        "preco": 72400
+      }
+    },
     "fipeBusca": {
       "marca": "hyundai",
       "palavras": [
@@ -91,6 +131,28 @@ const CARROS = [
     "modelo": "Polo Comfortline 1.0 TSI",
     "ano": 2023,
     "preco": 82541,
+    "precosPorAno": {
+      "2023": {
+        "preco": 82541,
+        "codigoFipe": "005535-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 82900
+      },
+      "2021": {
+        "preco": 77600
+      },
+      "2020": {
+        "preco": 73200
+      },
+      "2019": {
+        "preco": 69100
+      },
+      "2018": {
+        "preco": 65400
+      }
+    },
     "fipeBusca": {
       "marca": "volkswagen",
       "palavras": [
@@ -131,6 +193,34 @@ const CARROS = [
     "modelo": "Argo Drive 1.3",
     "ano": 2023,
     "preco": 73500,
+    "precosPorAno": {
+      "2023": {
+        "preco": 73500
+      },
+      "2022": {
+        "preco": 68900
+      },
+      "2021": {
+        "preco": 64694,
+        "codigoFipe": "001493-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2020": {
+        "preco": 59882,
+        "codigoFipe": "001493-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2019": {
+        "preco": 55633,
+        "codigoFipe": "001493-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2018": {
+        "preco": 51230,
+        "codigoFipe": "001493-1",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "fiat",
       "palavras": [
@@ -171,6 +261,38 @@ const CARROS = [
     "modelo": "Corolla XEi 2.0",
     "ano": 2021,
     "preco": 114736,
+    "precosPorAno": {
+      "2021": {
+        "preco": 114736,
+        "codigoFipe": "002111-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2020": {
+        "preco": 111220,
+        "codigoFipe": "002111-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2019": {
+        "preco": 100011,
+        "codigoFipe": "002111-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2018": {
+        "preco": 96096,
+        "codigoFipe": "002111-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2017": {
+        "preco": 85943,
+        "codigoFipe": "002111-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2016": {
+        "preco": 82640,
+        "codigoFipe": "002111-3",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "toyota",
       "palavras": [
@@ -213,6 +335,33 @@ const CARROS = [
     "modelo": "Civic EXL 2.0",
     "ano": 2021,
     "preco": 123205,
+    "precosPorAno": {
+      "2021": {
+        "preco": 123205,
+        "codigoFipe": "014090-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2020": {
+        "preco": 116902,
+        "codigoFipe": "014090-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2019": {
+        "preco": 110014,
+        "codigoFipe": "014090-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2018": {
+        "preco": 104602,
+        "codigoFipe": "014090-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2017": {
+        "preco": 100076,
+        "codigoFipe": "014090-2",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "honda",
       "palavras": [
@@ -254,6 +403,12 @@ const CARROS = [
     "modelo": "T-Cross Comfortline 1.0 TSI",
     "ano": 2023,
     "preco": 118500,
+    "precosPorAno": {
+      "2023": 118500,
+      "2022": 111200,
+      "2021": 104500,
+      "2020": 98400
+    },
     "fipeBusca": {
       "marca": "volkswagen",
       "palavras": [
@@ -291,6 +446,18 @@ const CARROS = [
     "modelo": "Creta Comfort 1.0 TGDI",
     "ano": 2023,
     "preco": 101559,
+    "precosPorAno": {
+      "2023": {
+        "preco": 101559,
+        "codigoFipe": "015200-5",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 98663,
+        "codigoFipe": "015200-5",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "hyundai",
       "palavras": [
@@ -333,6 +500,10 @@ const CARROS = [
     "modelo": "Compass Longitude 1.3 T270",
     "ano": 2023,
     "preco": 146000,
+    "precosPorAno": {
+      "2023": 146000,
+      "2022": 136500
+    },
     "fipeBusca": {
       "marca": "jeep",
       "palavras": [
@@ -373,6 +544,23 @@ const CARROS = [
     "modelo": "Strada Freedom 1.3 Cabine Dupla",
     "ano": 2023,
     "preco": 92571,
+    "precosPorAno": {
+      "2023": {
+        "preco": 92571,
+        "codigoFipe": "001530-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 89456,
+        "codigoFipe": "001530-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2021": {
+        "preco": 83828,
+        "codigoFipe": "001530-0",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "fiat",
       "palavras": [
@@ -416,6 +604,21 @@ const CARROS = [
     "modelo": "Dolphin Mini GS",
     "ano": 2026,
     "preco": 104528,
+    "precosPorAno": {
+      "2026": {
+        "preco": 104528,
+        "codigoFipe": "095022-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 98562,
+        "codigoFipe": "095022-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 97800
+      }
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -451,6 +654,26 @@ const CARROS = [
     "modelo": "Dolphin GS",
     "ano": 2026,
     "preco": 125997,
+    "precosPorAno": {
+      "2026": {
+        "preco": 125997,
+        "codigoFipe": "095007-6",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 118955,
+        "codigoFipe": "095007-6",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 115077,
+        "codigoFipe": "095007-6",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 112800
+      }
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -490,6 +713,24 @@ const CARROS = [
     "modelo": "Dolphin Plus",
     "ano": 2026,
     "preco": 179800,
+    "precosPorAno": {
+      "2026": {
+        "preco": 179800
+      },
+      "2025": {
+        "preco": 143418,
+        "codigoFipe": "095009-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 129934,
+        "codigoFipe": "095009-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 135200
+      }
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -523,6 +764,21 @@ const CARROS = [
     "modelo": "Yuan Pro",
     "ano": 2026,
     "preco": 157400,
+    "precosPorAno": {
+      "2026": {
+        "preco": 157400,
+        "codigoFipe": "095015-7",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 148010,
+        "codigoFipe": "095015-7",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 151200
+      }
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -558,6 +814,12 @@ const CARROS = [
     "modelo": "Yuan Plus",
     "ano": 2026,
     "preco": 235800,
+    "precosPorAno": {
+      "2026": 235800,
+      "2025": 211500,
+      "2024": 191200,
+      "2023": 174800
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -591,6 +853,24 @@ const CARROS = [
     "modelo": "Seal AWD",
     "ano": 2026,
     "preco": 299800,
+    "precosPorAno": {
+      "2026": {
+        "preco": 299800
+      },
+      "2025": {
+        "preco": 215495,
+        "codigoFipe": "095008-4",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 198924,
+        "codigoFipe": "095008-4",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 214000
+      }
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -626,6 +906,10 @@ const CARROS = [
     "modelo": "Sealion 7 AWD",
     "ano": 2026,
     "preco": 329800,
+    "precosPorAno": {
+      "2026": 329800,
+      "2025": 294500
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -658,6 +942,31 @@ const CARROS = [
     "modelo": "Tan EV 7 Lugares",
     "ano": 2026,
     "preco": 536800,
+    "precosPorAno": {
+      "2026": {
+        "preco": 536800
+      },
+      "2025": {
+        "preco": 337265,
+        "codigoFipe": "095001-7",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 290814,
+        "codigoFipe": "095001-7",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 249336,
+        "codigoFipe": "095001-7",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 227793,
+        "codigoFipe": "095001-7",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -690,6 +999,31 @@ const CARROS = [
     "modelo": "Han EV AWD",
     "ano": 2026,
     "preco": 559800,
+    "precosPorAno": {
+      "2026": {
+        "preco": 559800
+      },
+      "2025": {
+        "preco": 358696,
+        "codigoFipe": "095003-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 285100,
+        "codigoFipe": "095003-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 263295,
+        "codigoFipe": "095003-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 250532,
+        "codigoFipe": "095003-3",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -722,6 +1056,28 @@ const CARROS = [
     "modelo": "Ora 03 Skin",
     "ano": 2026,
     "preco": 137541,
+    "precosPorAno": {
+      "2026": {
+        "preco": 137541,
+        "codigoFipe": "096006-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 125045,
+        "codigoFipe": "096006-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 116749,
+        "codigoFipe": "096006-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 112999,
+        "codigoFipe": "096006-3",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -758,6 +1114,21 @@ const CARROS = [
     "modelo": "Ora 03 GT",
     "ano": 2026,
     "preco": 151020,
+    "precosPorAno": {
+      "2026": {
+        "preco": 151020,
+        "codigoFipe": "096007-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 166800
+      },
+      "2024": {
+        "preco": 137303,
+        "codigoFipe": "096007-1",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -794,6 +1165,10 @@ const CARROS = [
     "modelo": "Ora 5 EV",
     "ano": 2026,
     "preco": 194900,
+    "precosPorAno": {
+      "2026": 194900,
+      "2025": 177500
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -827,6 +1202,16 @@ const CARROS = [
     "modelo": "EX2 Urban EV",
     "ano": 2026,
     "preco": 128838,
+    "precosPorAno": {
+      "2026": {
+        "preco": 128838,
+        "codigoFipe": "088006-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 114200
+      }
+    },
     "fipeBusca": {
       "marca": "geely",
       "palavras": [
@@ -861,6 +1246,16 @@ const CARROS = [
     "modelo": "EX5 Max",
     "ano": 2026,
     "preco": 202491,
+    "precosPorAno": {
+      "2026": {
+        "preco": 202491,
+        "codigoFipe": "088004-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 178400
+      }
+    },
     "fipeBusca": {
       "marca": "geely",
       "palavras": [
@@ -898,6 +1293,18 @@ const CARROS = [
     "modelo": "Spark EUV",
     "ano": 2026,
     "preco": 133191,
+    "precosPorAno": {
+      "2026": {
+        "preco": 133191,
+        "codigoFipe": "004560-8",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 126844,
+        "codigoFipe": "004560-8",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "chevrolet",
       "palavras": [
@@ -932,6 +1339,16 @@ const CARROS = [
     "modelo": "Captiva EV",
     "ano": 2026,
     "preco": 182860,
+    "precosPorAno": {
+      "2026": {
+        "preco": 182860,
+        "codigoFipe": "004563-2",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 199800
+      }
+    },
     "fipeBusca": {
       "marca": "chevrolet",
       "palavras": [
@@ -966,6 +1383,21 @@ const CARROS = [
     "modelo": "Blazer EV RS",
     "ano": 2026,
     "preco": 479000,
+    "precosPorAno": {
+      "2026": {
+        "preco": 479000
+      },
+      "2025": {
+        "preco": 413851,
+        "codigoFipe": "004553-5",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 313727,
+        "codigoFipe": "004553-5",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "chevrolet",
       "palavras": [
@@ -999,6 +1431,21 @@ const CARROS = [
     "modelo": "Equinox EV AWD",
     "ano": 2026,
     "preco": 419000,
+    "precosPorAno": {
+      "2026": {
+        "preco": 419000
+      },
+      "2025": {
+        "preco": 300148,
+        "codigoFipe": "004554-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 258541,
+        "codigoFipe": "004554-3",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "chevrolet",
       "palavras": [
@@ -1032,6 +1479,21 @@ const CARROS = [
     "modelo": "EX30 Core E60",
     "ano": 2026,
     "preco": 249950,
+    "precosPorAno": {
+      "2026": {
+        "preco": 249950
+      },
+      "2025": {
+        "preco": 193548,
+        "codigoFipe": "029164-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 168873,
+        "codigoFipe": "029164-1",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "volvo",
       "palavras": [
@@ -1065,6 +1527,19 @@ const CARROS = [
     "modelo": "EX30 Ultra E60",
     "ano": 2026,
     "preco": 279618,
+    "precosPorAno": {
+      "2026": {
+        "preco": 279618,
+        "codigoFipe": "029180-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 263000
+      },
+      "2024": {
+        "preco": 236500
+      }
+    },
     "fipeBusca": {
       "marca": "volvo",
       "palavras": [
@@ -1100,6 +1575,21 @@ const CARROS = [
     "modelo": "EX40 Twin Motor Ultra",
     "ano": 2026,
     "preco": 259362,
+    "precosPorAno": {
+      "2026": {
+        "preco": 259362,
+        "codigoFipe": "029175-7",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 245898,
+        "codigoFipe": "029175-7",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 302500
+      }
+    },
     "fipeBusca": {
       "marca": "volvo",
       "palavras": [
@@ -1134,6 +1624,21 @@ const CARROS = [
     "modelo": "EC40 Twin Motor Ultra",
     "ano": 2026,
     "preco": 262566,
+    "precosPorAno": {
+      "2026": {
+        "preco": 262566,
+        "codigoFipe": "029174-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 247991,
+        "codigoFipe": "029174-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 311000
+      }
+    },
     "fipeBusca": {
       "marca": "volvo",
       "palavras": [
@@ -1168,6 +1673,16 @@ const CARROS = [
     "modelo": "EX90 Twin Motor Performance",
     "ano": 2026,
     "preco": 849950,
+    "precosPorAno": {
+      "2026": {
+        "preco": 849950
+      },
+      "2025": {
+        "preco": 549314,
+        "codigoFipe": "029176-5",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "volvo",
       "palavras": [
@@ -1200,6 +1715,10 @@ const CARROS = [
     "modelo": "ES90 Twin Motor",
     "ano": 2026,
     "preco": 699950,
+    "precosPorAno": {
+      "2026": 699950,
+      "2025": 624000
+    },
     "fipeBusca": {
       "marca": "volvo",
       "palavras": [
@@ -1232,6 +1751,27 @@ const CARROS = [
     "modelo": "Kwid E-Tech",
     "ano": 2026,
     "preco": 82542,
+    "precosPorAno": {
+      "2026": {
+        "preco": 82542,
+        "codigoFipe": "025339-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 78004,
+        "codigoFipe": "025339-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 80200
+      },
+      "2023": {
+        "preco": 72400
+      },
+      "2022": {
+        "preco": 65800
+      }
+    },
     "fipeBusca": {
       "marca": "renault",
       "palavras": [
@@ -1267,6 +1807,24 @@ const CARROS = [
     "modelo": "Megane E-Tech",
     "ano": 2026,
     "preco": 249990,
+    "precosPorAno": {
+      "2026": {
+        "preco": 249990
+      },
+      "2025": {
+        "preco": 189150,
+        "codigoFipe": "025321-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 158687,
+        "codigoFipe": "025321-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 172500
+      }
+    },
     "fipeBusca": {
       "marca": "renault",
       "palavras": [
@@ -1300,6 +1858,25 @@ const CARROS = [
     "modelo": "e-2008 GT",
     "ano": 2026,
     "preco": 219990,
+    "precosPorAno": {
+      "2026": {
+        "preco": 219990
+      },
+      "2025": {
+        "preco": 192500
+      },
+      "2024": {
+        "preco": 169000
+      },
+      "2023": {
+        "preco": 121803,
+        "codigoFipe": "024268-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 133000
+      }
+    },
     "fipeBusca": {
       "marca": "peugeot",
       "palavras": [
@@ -1337,6 +1914,27 @@ const CARROS = [
     "modelo": "e-208 GT",
     "ano": 2025,
     "preco": 189990,
+    "precosPorAno": {
+      "2025": {
+        "preco": 189990
+      },
+      "2024": {
+        "preco": 165500
+      },
+      "2023": {
+        "preco": 95339,
+        "codigoFipe": "024255-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 92448,
+        "codigoFipe": "024255-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2021": {
+        "preco": 114500
+      }
+    },
     "fipeBusca": {
       "marca": "peugeot",
       "palavras": [
@@ -1374,6 +1972,25 @@ const CARROS = [
     "modelo": "500e Icon",
     "ano": 2025,
     "preco": 214990,
+    "precosPorAno": {
+      "2025": {
+        "preco": 214990
+      },
+      "2024": {
+        "preco": 188500
+      },
+      "2023": {
+        "preco": 166000
+      },
+      "2022": {
+        "preco": 125008,
+        "codigoFipe": "001541-5",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2021": {
+        "preco": 131800
+      }
+    },
     "fipeBusca": {
       "marca": "fiat",
       "palavras": [
@@ -1406,6 +2023,32 @@ const CARROS = [
     "modelo": "Cooper SE Exclusive",
     "ano": 2026,
     "preco": 260959,
+    "precosPorAno": {
+      "2026": {
+        "preco": 260959,
+        "codigoFipe": "071061-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 227950,
+        "codigoFipe": "071061-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 187846,
+        "codigoFipe": "071061-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 186500
+      },
+      "2022": {
+        "preco": 168000
+      },
+      "2021": {
+        "preco": 152000
+      }
+    },
     "fipeBusca": {
       "marca": "mini",
       "palavras": [
@@ -1441,6 +2084,11 @@ const CARROS = [
     "modelo": "Countryman SE ALL4",
     "ano": 2026,
     "preco": 339990,
+    "precosPorAno": {
+      "2026": 339990,
+      "2025": 304500,
+      "2024": 273000
+    },
     "fipeBusca": {
       "marca": "mini",
       "palavras": [
@@ -1474,6 +2122,11 @@ const CARROS = [
     "modelo": "iX1 eDrive20 X-Line",
     "ano": 2026,
     "preco": 359950,
+    "precosPorAno": {
+      "2026": 359950,
+      "2025": 322000,
+      "2024": 289500
+    },
     "fipeBusca": {
       "marca": "bmw",
       "palavras": [
@@ -1506,6 +2159,11 @@ const CARROS = [
     "modelo": "iX2 xDrive30 M Sport",
     "ano": 2026,
     "preco": 443950,
+    "precosPorAno": {
+      "2026": 443950,
+      "2025": 396000,
+      "2024": 354500
+    },
     "fipeBusca": {
       "marca": "bmw",
       "palavras": [
@@ -1538,6 +2196,13 @@ const CARROS = [
     "modelo": "iX3 50 xDrive Neue Klasse",
     "ano": 2026,
     "preco": 549950,
+    "precosPorAno": {
+      "2026": 549950,
+      "2025": 488000,
+      "2024": 432000,
+      "2023": 384000,
+      "2022": 342000
+    },
     "fipeBusca": {
       "marca": "bmw",
       "palavras": [
@@ -1570,6 +2235,13 @@ const CARROS = [
     "modelo": "iX xDrive50 Sport",
     "ano": 2026,
     "preco": 889950,
+    "precosPorAno": {
+      "2026": 889950,
+      "2025": 785000,
+      "2024": 692000,
+      "2023": 612000,
+      "2022": 542000
+    },
     "fipeBusca": {
       "marca": "bmw",
       "palavras": [
@@ -1603,6 +2275,29 @@ const CARROS = [
     "modelo": "i4 eDrive40 M Sport",
     "ano": 2026,
     "preco": 499950,
+    "precosPorAno": {
+      "2026": {
+        "preco": 499950
+      },
+      "2025": {
+        "preco": 494048,
+        "codigoFipe": "009302-5",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 390263,
+        "codigoFipe": "009302-5",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 358803,
+        "codigoFipe": "009302-5",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 315000
+      }
+    },
     "fipeBusca": {
       "marca": "bmw",
       "palavras": [
@@ -1635,6 +2330,21 @@ const CARROS = [
     "modelo": "i5 M60 xDrive",
     "ano": 2026,
     "preco": 759950,
+    "precosPorAno": {
+      "2026": {
+        "preco": 759950
+      },
+      "2025": {
+        "preco": 526350,
+        "codigoFipe": "009317-3",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 489891,
+        "codigoFipe": "009317-3",
+        "mesReferencia": "dezembro de 2026"
+      }
+    },
     "fipeBusca": {
       "marca": "bmw",
       "palavras": [
@@ -1667,6 +2377,26 @@ const CARROS = [
     "modelo": "i7 xDrive60 M Sport",
     "ano": 2026,
     "preco": 1130131,
+    "precosPorAno": {
+      "2026": {
+        "preco": 1130131,
+        "codigoFipe": "009313-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 906100,
+        "codigoFipe": "009313-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 855020,
+        "codigoFipe": "009313-0",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 885000
+      }
+    },
     "fipeBusca": {
       "marca": "bmw",
       "palavras": [
@@ -1701,6 +2431,29 @@ const CARROS = [
     "modelo": "EQA 250",
     "ano": 2026,
     "preco": 399900,
+    "precosPorAno": {
+      "2026": {
+        "preco": 399900
+      },
+      "2025": {
+        "preco": 291514,
+        "codigoFipe": "021484-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 263701,
+        "codigoFipe": "021484-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 246059,
+        "codigoFipe": "021484-1",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2022": {
+        "preco": 248500
+      }
+    },
     "fipeBusca": {
       "marca": "mercedes",
       "palavras": [
@@ -1733,6 +2486,27 @@ const CARROS = [
     "modelo": "EQB 250+ 7 Lugares",
     "ano": 2026,
     "preco": 323010,
+    "precosPorAno": {
+      "2026": {
+        "preco": 323010,
+        "codigoFipe": "021558-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2025": {
+        "preco": 313295,
+        "codigoFipe": "021558-9",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2024": {
+        "preco": 352000
+      },
+      "2023": {
+        "preco": 312000
+      },
+      "2022": {
+        "preco": 278000
+      }
+    },
     "fipeBusca": {
       "marca": "mercedes",
       "palavras": [
@@ -1767,6 +2541,22 @@ const CARROS = [
     "modelo": "EQE 300",
     "ano": 2026,
     "preco": 649900,
+    "precosPorAno": {
+      "2026": {
+        "preco": 649900
+      },
+      "2025": {
+        "preco": 572000
+      },
+      "2024": {
+        "preco": 617335,
+        "codigoFipe": "021536-8",
+        "mesReferencia": "dezembro de 2026"
+      },
+      "2023": {
+        "preco": 445000
+      }
+    },
     "fipeBusca": {
       "marca": "mercedes",
       "palavras": [
@@ -1803,6 +2593,12 @@ const CARROS = [
     "modelo": "EQS 450+",
     "ano": 2025,
     "preco": 1149900,
+    "precosPorAno": {
+      "2025": 1149900,
+      "2024": 995000,
+      "2023": 865000,
+      "2022": 755000
+    },
     "fipeBusca": {
       "marca": "mercedes",
       "palavras": [
@@ -1838,7 +2634,11 @@ const CARROS = [
     "marca": "Audi",
     "modelo": "Q6 e-tron Performance",
     "ano": 2026,
-    "preco": 593548,
+    "preco": 559990,
+    "precosPorAno": {
+      "2026": 559990,
+      "2025": 498000
+    },
     "fipeBusca": {
       "marca": "audi",
       "palavras": [
@@ -1861,9 +2661,7 @@ const CARROS = [
       "Preço alto acima de R$ 550 mil",
       "Manutenção e seguro de categoria premium",
       "Poucos carregadores de 270 kW no Brasil"
-    ],
-    "codigoFipe": "008331-3",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "audi-a6-etron",
@@ -1873,6 +2671,10 @@ const CARROS = [
     "modelo": "A6 Sportback e-tron Performance",
     "ano": 2026,
     "preco": 649990,
+    "precosPorAno": {
+      "2026": 649990,
+      "2025": 578000
+    },
     "fipeBusca": {
       "marca": "audi",
       "palavras": [
@@ -1906,6 +2708,13 @@ const CARROS = [
     "modelo": "e-tron GT Quattro",
     "ano": 2025,
     "preco": 769990,
+    "precosPorAno": {
+      "2025": 769990,
+      "2024": 678000,
+      "2023": 598000,
+      "2022": 528000,
+      "2021": 468000
+    },
     "fipeBusca": {
       "marca": "audi",
       "palavras": [
@@ -1938,7 +2747,15 @@ const CARROS = [
     "marca": "Porsche",
     "modelo": "Taycan",
     "ano": 2026,
-    "preco": 846203,
+    "preco": 820000,
+    "precosPorAno": {
+      "2026": 820000,
+      "2025": 735000,
+      "2024": 662000,
+      "2023": 598000,
+      "2022": 542000,
+      "2021": 492000
+    },
     "fipeBusca": {
       "marca": "porsche",
       "palavras": [
@@ -1967,9 +2784,7 @@ const CARROS = [
       "Opcionais Porsche encarecem muito o valor final",
       "Vão livre baixo exige cuidado constante",
       "Espaço traseiro justo"
-    ],
-    "codigoFipe": "035134-2",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "porsche-macan-4-ev",
@@ -1978,7 +2793,12 @@ const CARROS = [
     "marca": "Porsche",
     "modelo": "Macan 4 Electric",
     "ano": 2026,
-    "preco": 709493,
+    "preco": 640000,
+    "precosPorAno": {
+      "2026": 640000,
+      "2025": 576000,
+      "2024": 520000
+    },
     "fipeBusca": {
       "marca": "porsche",
       "palavras": [
@@ -2002,9 +2822,7 @@ const CARROS = [
       "Preço base sobe rápido com opcionais",
       "Manutenção e seguro elevados",
       "Espaço traseiro apenas mediano"
-    ],
-    "codigoFipe": "035162-8",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "porsche-cayenne-ev",
@@ -2014,6 +2832,10 @@ const CARROS = [
     "modelo": "Cayenne Electric",
     "ano": 2026,
     "preco": 980000,
+    "precosPorAno": {
+      "2026": 980000,
+      "2025": 882000
+    },
     "fipeBusca": {
       "marca": "porsche",
       "palavras": [
@@ -2047,6 +2869,11 @@ const CARROS = [
     "modelo": "EV5 Land",
     "ano": 2026,
     "preco": 389990,
+    "precosPorAno": {
+      "2026": 389990,
+      "2025": 348000,
+      "2024": 312000
+    },
     "fipeBusca": {
       "marca": "kia",
       "palavras": [
@@ -2078,7 +2905,12 @@ const CARROS = [
     "marca": "Kia",
     "modelo": "EV9 GT-Line 7 Lugares",
     "ano": 2026,
-    "preco": 658802,
+    "preco": 749990,
+    "precosPorAno": {
+      "2026": 749990,
+      "2025": 665000,
+      "2024": 592000
+    },
     "fipeBusca": {
       "marca": "kia",
       "palavras": [
@@ -2101,9 +2933,7 @@ const CARROS = [
       "Preço elevado de R$ 750 mil",
       "Porte gigante de mais de 5 metros",
       "Baixa liquidez na revenda"
-    ],
-    "codigoFipe": "018104-8",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "hyundai-ioniq-5",
@@ -2113,6 +2943,10 @@ const CARROS = [
     "modelo": "Ioniq 5 Signature AWD",
     "ano": 2026,
     "preco": 394990,
+    "precosPorAno": {
+      "2026": 394990,
+      "2025": 352000
+    },
     "fipeBusca": {
       "marca": "hyundai",
       "palavras": [
@@ -2146,6 +2980,10 @@ const CARROS = [
     "modelo": "Omoda E5 Luxury",
     "ano": 2026,
     "preco": 209990,
+    "precosPorAno": {
+      "2026": 209990,
+      "2025": 189500
+    },
     "fipeBusca": {
       "marca": "omoda",
       "palavras": [
@@ -2178,6 +3016,10 @@ const CARROS = [
     "modelo": "Aion UT",
     "ano": 2026,
     "preco": 139990,
+    "precosPorAno": {
+      "2026": 139990,
+      "2025": 127500
+    },
     "fipeBusca": {
       "marca": "gac",
       "palavras": [
@@ -2210,7 +3052,11 @@ const CARROS = [
     "marca": "GAC",
     "modelo": "Aion V",
     "ano": 2026,
-    "preco": 189875,
+    "preco": 214990,
+    "precosPorAno": {
+      "2026": 214990,
+      "2025": 194500
+    },
     "fipeBusca": {
       "marca": "gac",
       "palavras": [
@@ -2234,9 +3080,7 @@ const CARROS = [
       "Marca nova sem histórico de liquidez",
       "Rede de assistência ainda restrita",
       "Seguro exige cotação específica"
-    ],
-    "codigoFipe": "304006-2",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "leapmotor-b10",
@@ -2246,6 +3090,10 @@ const CARROS = [
     "modelo": "B10 EV",
     "ano": 2026,
     "preco": 179990,
+    "precosPorAno": {
+      "2026": 179990,
+      "2025": 163500
+    },
     "fipeBusca": {
       "marca": "leapmotor",
       "palavras": [
@@ -2278,6 +3126,10 @@ const CARROS = [
     "modelo": "MG4 Urban Luxury",
     "ano": 2026,
     "preco": 154990,
+    "precosPorAno": {
+      "2026": 154990,
+      "2025": 141200
+    },
     "fipeBusca": {
       "marca": "mg",
       "palavras": [
@@ -2309,7 +3161,11 @@ const CARROS = [
     "marca": "MG",
     "modelo": "MG S5 EV",
     "ano": 2026,
-    "preco": 187690,
+    "preco": 199990,
+    "precosPorAno": {
+      "2026": 199990,
+      "2025": 181500
+    },
     "fipeBusca": {
       "marca": "mg",
       "palavras": [
@@ -2332,9 +3188,7 @@ const CARROS = [
       "Marca retornando ao Brasil com rede limitada",
       "Liquidez de revenda incerta",
       "Design conservador"
-    ],
-    "codigoFipe": "076005-6",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "zeekr-001",
@@ -2344,6 +3198,11 @@ const CARROS = [
     "modelo": "001 Premium AWD",
     "ano": 2026,
     "preco": 475000,
+    "precosPorAno": {
+      "2026": 475000,
+      "2025": 422000,
+      "2024": 375000
+    },
     "fipeBusca": {
       "marca": "zeekr",
       "palavras": [
@@ -2376,6 +3235,10 @@ const CARROS = [
     "modelo": "7X Premium RWD",
     "ano": 2026,
     "preco": 429000,
+    "precosPorAno": {
+      "2026": 429000,
+      "2025": 382000
+    },
     "fipeBusca": {
       "marca": "zeekr",
       "palavras": [
@@ -2407,7 +3270,12 @@ const CARROS = [
     "marca": "Ford",
     "modelo": "Mustang Mach-E GT Performance",
     "ano": 2025,
-    "preco": 403299,
+    "preco": 486000,
+    "precosPorAno": {
+      "2025": 486000,
+      "2024": 429000,
+      "2023": 379000
+    },
     "fipeBusca": {
       "marca": "ford",
       "palavras": [
@@ -2431,9 +3299,7 @@ const CARROS = [
       "Suspensão firme para o asfalto brasileiro",
       "Autonomia de 379 km apenas razoável",
       "Preço alto na casa dos R$ 486 mil"
-    ],
-    "codigoFipe": "003505-0",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "byd-song-pro-gl",
@@ -2442,7 +3308,12 @@ const CARROS = [
     "marca": "BYD",
     "modelo": "Song Pro DM-i GL",
     "ano": 2026,
-    "preco": 157534,
+    "preco": 189800,
+    "precosPorAno": {
+      "2026": 189800,
+      "2025": 172500,
+      "2024": 157000
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2468,9 +3339,7 @@ const CARROS = [
       "Versão GL não traz pacote ADAS completo",
       "Bateria menor de 12,9 kWh sem recarga rápida DC",
       "Desempenho na estrada cai se a bateria zerar"
-    ],
-    "codigoFipe": "095013-0",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "byd-song-pro-gs",
@@ -2479,7 +3348,12 @@ const CARROS = [
     "marca": "BYD",
     "modelo": "Song Pro DM-i GS",
     "ano": 2026,
-    "preco": 167902,
+    "preco": 199800,
+    "precosPorAno": {
+      "2026": 199800,
+      "2025": 181500,
+      "2024": 165200
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2505,9 +3379,7 @@ const CARROS = [
       "Ausência de teto solar e ADAS ativo mesmo no GS",
       "Suspensão macia prioriza conforto em vez de curvas",
       "Sem recarga rápida DC"
-    ],
-    "codigoFipe": "095014-9",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "byd-song-plus",
@@ -2516,7 +3388,14 @@ const CARROS = [
     "marca": "BYD",
     "modelo": "Song Plus DM-i",
     "ano": 2026,
-    "preco": 209028,
+    "preco": 239800,
+    "precosPorAno": {
+      "2026": 239800,
+      "2025": 216500,
+      "2024": 196000,
+      "2023": 178500,
+      "2022": 163000
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2544,9 +3423,7 @@ const CARROS = [
       "Motor 1.5 aspirado exige rotação alta em serras sem bateria",
       "Sistema multimídia concentra comandos do ar-condicionado",
       "Preço R$ 40 mil acima do Song Pro GS"
-    ],
-    "codigoFipe": "095005-0",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "byd-song-plus-premium",
@@ -2555,7 +3432,11 @@ const CARROS = [
     "marca": "BYD",
     "modelo": "Song Plus Premium AWD",
     "ano": 2026,
-    "preco": 231525,
+    "preco": 299800,
+    "precosPorAno": {
+      "2026": 299800,
+      "2025": 269500
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2581,9 +3462,7 @@ const CARROS = [
       "Preço próximo a R$ 300 mil",
       "Peso elevado aumenta consumo quando sem carga",
       "Seguro caro"
-    ],
-    "codigoFipe": "095017-3",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "byd-king-gl",
@@ -2592,7 +3471,12 @@ const CARROS = [
     "marca": "BYD",
     "modelo": "King DM-i GL",
     "ano": 2026,
-    "preco": 142596,
+    "preco": 172990,
+    "precosPorAno": {
+      "2026": 172990,
+      "2025": 156500,
+      "2024": 142000
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2617,9 +3501,7 @@ const CARROS = [
       "Bateria pequena de 8,3 kWh roda apenas 32 km no modo elétrico",
       "Sem pacote ADAS e sem teto solar",
       "Suspensão traseira por eixo de torção"
-    ],
-    "codigoFipe": "095012-2",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "byd-king-gs",
@@ -2628,7 +3510,12 @@ const CARROS = [
     "marca": "BYD",
     "modelo": "King DM-i GS",
     "ano": 2026,
-    "preco": 148659,
+    "preco": 187800,
+    "precosPorAno": {
+      "2026": 187800,
+      "2025": 169800,
+      "2024": 154200
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2653,9 +3540,7 @@ const CARROS = [
       "Frente baixa raspa com facilidade em valetas",
       "Sem assistentes ativos de condução (ADAS)",
       "Desvalorização maior que a do Toyota Corolla"
-    ],
-    "codigoFipe": "095011-4",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "byd-atto-2-dmi",
@@ -2665,6 +3550,10 @@ const CARROS = [
     "modelo": "Atto 2 DM-i Flex GS",
     "ano": 2026,
     "preco": 169990,
+    "precosPorAno": {
+      "2026": 169990,
+      "2025": 154800
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2698,7 +3587,12 @@ const CARROS = [
     "marca": "BYD",
     "modelo": "Shark PHEV AWD",
     "ano": 2026,
-    "preco": 284397,
+    "preco": 379800,
+    "precosPorAno": {
+      "2026": 379800,
+      "2025": 342000,
+      "2024": 309000
+    },
     "fipeBusca": {
       "marca": "byd",
       "palavras": [
@@ -2722,9 +3616,7 @@ const CARROS = [
       "Capacidade de carga de 790 kg menor que picapes diesel",
       "Consumo na estrada sobe bastante sem bateria carregada",
       "Preço elevado na faixa de R$ 380 mil"
-    ],
-    "codigoFipe": "095016-5",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "gwm-haval-h6-hev2",
@@ -2734,6 +3626,12 @@ const CARROS = [
     "modelo": "Haval H6 HEV2",
     "ano": 2026,
     "preco": 216000,
+    "precosPorAno": {
+      "2026": 216000,
+      "2025": 196500,
+      "2024": 179000,
+      "2023": 163500
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -2768,6 +3666,11 @@ const CARROS = [
     "modelo": "Haval H6 PHEV19",
     "ano": 2026,
     "preco": 241000,
+    "precosPorAno": {
+      "2026": 241000,
+      "2025": 218500,
+      "2024": 198500
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -2803,6 +3706,12 @@ const CARROS = [
     "modelo": "Haval H6 PHEV35 AWD",
     "ano": 2026,
     "preco": 283000,
+    "precosPorAno": {
+      "2026": 283000,
+      "2025": 255500,
+      "2024": 231000,
+      "2023": 209500
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -2837,7 +3746,13 @@ const CARROS = [
     "marca": "GWM",
     "modelo": "Haval H6 GT PHEV AWD",
     "ano": 2026,
-    "preco": 277255,
+    "preco": 321000,
+    "precosPorAno": {
+      "2026": 321000,
+      "2025": 288500,
+      "2024": 260000,
+      "2023": 235000
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -2863,9 +3778,7 @@ const CARROS = [
       "Preço alto acima de R$ 320 mil",
       "Porta-malas menor que o H6 convencional",
       "Visibilidade traseira reduzida"
-    ],
-    "codigoFipe": "096003-9",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "gwm-tank-300",
@@ -2874,7 +3787,11 @@ const CARROS = [
     "marca": "GWM",
     "modelo": "Tank 300 Hi4-T 4x4",
     "ano": 2026,
-    "preco": 282490,
+    "preco": 333000,
+    "precosPorAno": {
+      "2026": 333000,
+      "2025": 301000
+    },
     "fipeBusca": {
       "marca": "gwm",
       "palavras": [
@@ -2899,9 +3816,7 @@ const CARROS = [
       "Peso de 2,6 toneladas eleva consumo sem carga",
       "Dinâmica em curvas de carroceria sobre chassi",
       "Porta-malas de 400 L justo pelo porte"
-    ],
-    "codigoFipe": "096009-8",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "toyota-corolla-hybrid",
@@ -2911,6 +3826,14 @@ const CARROS = [
     "modelo": "Corolla Altis Hybrid Flex",
     "ano": 2026,
     "preco": 191990,
+    "precosPorAno": {
+      "2026": 191990,
+      "2025": 178500,
+      "2024": 166200,
+      "2023": 155000,
+      "2022": 144800,
+      "2021": 135500
+    },
     "fipeBusca": {
       "marca": "toyota",
       "palavras": [
@@ -2948,6 +3871,14 @@ const CARROS = [
     "modelo": "Corolla Cross XRX Hybrid Flex",
     "ano": 2026,
     "preco": 215990,
+    "precosPorAno": {
+      "2026": 215990,
+      "2025": 199800,
+      "2024": 185200,
+      "2023": 172000,
+      "2022": 160500,
+      "2021": 149800
+    },
     "fipeBusca": {
       "marca": "toyota",
       "palavras": [
@@ -2982,6 +3913,10 @@ const CARROS = [
     "modelo": "Yaris Cross XRE Hybrid Flex",
     "ano": 2026,
     "preco": 172390,
+    "precosPorAno": {
+      "2026": 172390,
+      "2025": 159900
+    },
     "fipeBusca": {
       "marca": "toyota",
       "palavras": [
@@ -3017,6 +3952,10 @@ const CARROS = [
     "modelo": "Yaris Cross XRX Hybrid Flex",
     "ano": 2026,
     "preco": 186990,
+    "precosPorAno": {
+      "2026": 186990,
+      "2025": 173500
+    },
     "fipeBusca": {
       "marca": "toyota",
       "palavras": [
@@ -3052,6 +3991,14 @@ const CARROS = [
     "modelo": "RAV4 SX Connect Hybrid AWD",
     "ano": 2026,
     "preco": 349290,
+    "precosPorAno": {
+      "2026": 349290,
+      "2025": 318500,
+      "2024": 291000,
+      "2023": 266000,
+      "2022": 243500,
+      "2021": 223000
+    },
     "fipeBusca": {
       "marca": "toyota",
       "palavras": [
@@ -3087,6 +4034,11 @@ const CARROS = [
     "modelo": "RAV4 Plug-in Hybrid XSE AWD",
     "ano": 2026,
     "preco": 402420,
+    "precosPorAno": {
+      "2026": 402420,
+      "2025": 365000,
+      "2024": 332000
+    },
     "fipeBusca": {
       "marca": "toyota",
       "palavras": [
@@ -3121,6 +4073,10 @@ const CARROS = [
     "modelo": "Omoda 5 HEV Luxury",
     "ano": 2026,
     "preco": 164990,
+    "precosPorAno": {
+      "2026": 164990,
+      "2025": 149800
+    },
     "fipeBusca": {
       "marca": "omoda",
       "palavras": [
@@ -3153,7 +4109,11 @@ const CARROS = [
     "marca": "Omoda & Jaecoo",
     "modelo": "Omoda 7 SHS PHEV",
     "ano": 2026,
-    "preco": 208562,
+    "preco": 229990,
+    "precosPorAno": {
+      "2026": 229990,
+      "2025": 208500
+    },
     "fipeBusca": {
       "marca": "omoda",
       "palavras": [
@@ -3177,9 +4137,7 @@ const CARROS = [
       "Rede de concessionárias em expansão",
       "Liquidez ainda sem histórico",
       "Suspensão calibrada para conforto"
-    ],
-    "codigoFipe": "302004-5",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "jaecoo-7-phev",
@@ -3189,6 +4147,10 @@ const CARROS = [
     "modelo": "Jaecoo 7 SHS Elite PHEV",
     "ano": 2026,
     "preco": 189990,
+    "precosPorAno": {
+      "2026": 189990,
+      "2025": 172800
+    },
     "fipeBusca": {
       "marca": "jaecoo",
       "palavras": [
@@ -3222,6 +4184,10 @@ const CARROS = [
     "modelo": "Jaecoo 5 SHS-H",
     "ano": 2026,
     "preco": 169990,
+    "precosPorAno": {
+      "2026": 169990,
+      "2025": 154500
+    },
     "fipeBusca": {
       "marca": "jaecoo",
       "palavras": [
@@ -3253,7 +4219,11 @@ const CARROS = [
     "marca": "Geely",
     "modelo": "EX5 EM-i Pro PHEV",
     "ano": 2026,
-    "preco": 202151,
+    "preco": 191990,
+    "precosPorAno": {
+      "2026": 191990,
+      "2025": 174500
+    },
     "fipeBusca": {
       "marca": "geely",
       "palavras": [
@@ -3278,9 +4248,7 @@ const CARROS = [
       "Operação própria recente no país",
       "Desvalorização incerta no mercado de usados",
       "Rede de assistência em crescimento"
-    ],
-    "codigoFipe": "088008-6",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "leapmotor-c10-reev",
@@ -3289,7 +4257,11 @@ const CARROS = [
     "marca": "Leapmotor",
     "modelo": "C10 REEV Ultra",
     "ano": 2026,
-    "preco": 188391,
+    "preco": 219990,
+    "precosPorAno": {
+      "2026": 219990,
+      "2025": 199500
+    },
     "fipeBusca": {
       "marca": "leapmotor",
       "palavras": [
@@ -3313,9 +4285,7 @@ const CARROS = [
       "Sem Apple CarPlay/Android Auto nativos",
       "Modelo novo sem histórico de revenda",
       "Comandos excessivamente concentrados na tela"
-    ],
-    "codigoFipe": "305002-5",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "chery-tiggo-5x-hybrid",
@@ -3325,6 +4295,13 @@ const CARROS = [
     "modelo": "Tiggo 5X Pro Hybrid Max Drive",
     "ano": 2026,
     "preco": 149990,
+    "precosPorAno": {
+      "2026": 149990,
+      "2025": 136500,
+      "2024": 124800,
+      "2023": 114500,
+      "2022": 105200
+    },
     "fipeBusca": {
       "marca": "chery",
       "palavras": [
@@ -3359,6 +4336,13 @@ const CARROS = [
     "modelo": "Tiggo 7 Pro Hybrid Max Drive",
     "ano": 2026,
     "preco": 179990,
+    "precosPorAno": {
+      "2026": 179990,
+      "2025": 162500,
+      "2024": 147800,
+      "2023": 134500,
+      "2022": 122900
+    },
     "fipeBusca": {
       "marca": "chery",
       "palavras": [
@@ -3397,6 +4381,11 @@ const CARROS = [
     "modelo": "Tiggo 7 Pro Plug-in Hybrid",
     "ano": 2026,
     "preco": 219990,
+    "precosPorAno": {
+      "2026": 219990,
+      "2025": 198500,
+      "2024": 179800
+    },
     "fipeBusca": {
       "marca": "chery",
       "palavras": [
@@ -3432,6 +4421,13 @@ const CARROS = [
     "modelo": "Tiggo 8 Pro Plug-in Hybrid 7 Lugares",
     "ano": 2026,
     "preco": 269990,
+    "precosPorAno": {
+      "2026": 269990,
+      "2025": 242000,
+      "2024": 217500,
+      "2023": 196000,
+      "2022": 177500
+    },
     "fipeBusca": {
       "marca": "chery",
       "palavras": [
@@ -3467,6 +4463,12 @@ const CARROS = [
     "modelo": "Civic Advanced Hybrid",
     "ano": 2026,
     "preco": 265900,
+    "precosPorAno": {
+      "2026": 265900,
+      "2025": 244000,
+      "2024": 224500,
+      "2023": 206500
+    },
     "fipeBusca": {
       "marca": "honda",
       "palavras": [
@@ -3500,6 +4502,14 @@ const CARROS = [
     "modelo": "Accord Advanced Hybrid",
     "ano": 2026,
     "preco": 332400,
+    "precosPorAno": {
+      "2026": 332400,
+      "2025": 298000,
+      "2024": 268000,
+      "2023": 241500,
+      "2022": 218000,
+      "2021": 197500
+    },
     "fipeBusca": {
       "marca": "honda",
       "palavras": [
@@ -3533,6 +4543,11 @@ const CARROS = [
     "modelo": "CR-V Advanced Hybrid AWD",
     "ano": 2026,
     "preco": 352900,
+    "precosPorAno": {
+      "2026": 352900,
+      "2025": 318000,
+      "2024": 287500
+    },
     "fipeBusca": {
       "marca": "honda",
       "palavras": [
@@ -3565,7 +4580,14 @@ const CARROS = [
     "marca": "Kia",
     "modelo": "Niro SX Prestige HEV",
     "ano": 2026,
-    "preco": 153250,
+    "preco": 174990,
+    "precosPorAno": {
+      "2026": 174990,
+      "2025": 159500,
+      "2024": 145800,
+      "2023": 133500,
+      "2022": 122500
+    },
     "fipeBusca": {
       "marca": "kia",
       "palavras": [
@@ -3588,9 +4610,7 @@ const CARROS = [
       "Desempenho moderado de 141 cv",
       "Visual traseiro com coluna larga divide opiniões",
       "Rede de concessionárias enxuta"
-    ],
-    "codigoFipe": "018099-8",
-    "mesReferencia": "dezembro de 2026"
+    ]
   },
   {
     "id": "kia-sportage-mhev",
@@ -3600,6 +4620,13 @@ const CARROS = [
     "modelo": "Sportage EX Prestige MHEV",
     "ano": 2026,
     "preco": 274990,
+    "precosPorAno": {
+      "2026": 274990,
+      "2025": 248000,
+      "2024": 224500,
+      "2023": 203500,
+      "2022": 185000
+    },
     "fipeBusca": {
       "marca": "kia",
       "palavras": [
@@ -3632,6 +4659,12 @@ const CARROS = [
     "modelo": "Kona Hybrid Signature",
     "ano": 2026,
     "preco": 214990,
+    "precosPorAno": {
+      "2026": 214990,
+      "2025": 194500,
+      "2024": 176500,
+      "2023": 160500
+    },
     "fipeBusca": {
       "marca": "hyundai",
       "palavras": [
@@ -3665,6 +4698,10 @@ const CARROS = [
     "modelo": "Pulse Audace T200 Hybrid",
     "ano": 2026,
     "preco": 125990,
+    "precosPorAno": {
+      "2026": 125990,
+      "2025": 116500
+    },
     "fipeBusca": {
       "marca": "fiat",
       "palavras": [
@@ -3699,6 +4736,10 @@ const CARROS = [
     "modelo": "Fastback Impetus T200 Hybrid",
     "ano": 2026,
     "preco": 151990,
+    "precosPorAno": {
+      "2026": 151990,
+      "2025": 140500
+    },
     "fipeBusca": {
       "marca": "fiat",
       "palavras": [
@@ -3733,6 +4774,10 @@ const CARROS = [
     "modelo": "Renegade Longitude T270 MHEV",
     "ano": 2026,
     "preco": 168990,
+    "precosPorAno": {
+      "2026": 168990,
+      "2025": 155500
+    },
     "fipeBusca": {
       "marca": "jeep",
       "palavras": [
@@ -3767,6 +4812,11 @@ const CARROS = [
     "modelo": "Eclipse Cross HPE-S PHEV 4x4",
     "ano": 2026,
     "preco": 259990,
+    "precosPorAno": {
+      "2026": 259990,
+      "2025": 235000,
+      "2024": 213000
+    },
     "fipeBusca": {
       "marca": "mitsubishi",
       "palavras": [
@@ -3801,7 +4851,13 @@ const CARROS = [
     "marca": "Ford",
     "modelo": "Maverick Lariat Hybrid",
     "ano": 2026,
-    "preco": 208485,
+    "preco": 239900,
+    "precosPorAno": {
+      "2026": 239900,
+      "2025": 218500,
+      "2024": 199500,
+      "2023": 182500
+    },
     "fipeBusca": {
       "marca": "ford",
       "palavras": [
@@ -3825,9 +4881,7 @@ const CARROS = [
       "Tração apenas dianteira na versão híbrida",
       "Capacidade de carga de 659 kg limitada para trabalho pesado",
       "Não é flex"
-    ],
-    "codigoFipe": "003518-1",
-    "mesReferencia": "dezembro de 2026"
+    ]
   }
 ];
 

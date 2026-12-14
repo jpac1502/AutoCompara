@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AutoCompara | Comparador de Carros Elétricos, Híbridos e Combustão</title>
-  <meta name="description" content="Compare mais de 100 carros elétricos, híbridos e a combustão lado a lado com preços da Tabela FIPE, autonomia, consumo, pontos positivos e negativos.">
+  <meta name="description" content="Compare carros elétricos, híbridos e a combustão por marca, modelo, ano e versão com preços da Tabela FIPE, autonomia, consumo, pontos positivos e negativos.">
   <meta property="og:title" content="AutoCompara | Comparador de Carros e Marcas">
   <meta property="og:description" content="Compare ficha técnica, preço FIPE, autonomia, consumo e pontos positivos e negativos de carros e montadoras.">
   <meta property="og:type" content="website">
@@ -56,15 +56,67 @@
         </div>
       </div>
 
-      <div class="seletores-box">
-        <div class="campo">
-          <label for="select-carro-1">Carro 1</label>
-          <select id="select-carro-1"></select>
+      <div class="comparador-seletores">
+        <div class="painel-lado" id="painel-lado-1">
+          <div class="lado-topo">
+            <span class="lado-titulo">Veículo 1</span>
+            <div class="busca-wrapper">
+              <input type="search" id="busca-carro-1" class="input-busca" placeholder="Busca rápida (ex: Corolla 2021, Dolphin...)" autocomplete="off">
+              <div id="sugestoes-carro-1" class="lista-sugestoes"></div>
+            </div>
+          </div>
+
+          <div class="grid-cascata">
+            <div class="campo">
+              <label for="select-marca-carro-1">1. Marca</label>
+              <select id="select-marca-carro-1"></select>
+            </div>
+            <div class="campo">
+              <label for="select-modelo-carro-1">2. Modelo</label>
+              <select id="select-modelo-carro-1"></select>
+            </div>
+            <div class="campo">
+              <label for="select-ano-carro-1">3. Ano</label>
+              <select id="select-ano-carro-1"></select>
+            </div>
+            <div class="campo">
+              <label for="select-spec-carro-1">4. Versão / Especificação</label>
+              <select id="select-spec-carro-1"></select>
+            </div>
+          </div>
         </div>
-        <button id="btn-inverter" class="btn-secundario" title="Inverter carros">⇄</button>
-        <div class="campo">
-          <label for="select-carro-2">Carro 2</label>
-          <select id="select-carro-2"></select>
+
+        <div class="coluna-inverter">
+          <button id="btn-inverter" class="btn-secundario btn-inverter" title="Inverter veículos">⇄</button>
+        </div>
+
+        <div class="painel-lado" id="painel-lado-2">
+          <div class="lado-topo">
+            <span class="lado-titulo">Veículo 2</span>
+            <div class="busca-wrapper">
+              <input type="search" id="busca-carro-2" class="input-busca" placeholder="Busca rápida (ex: Civic 2021, Haval H6...)" autocomplete="off">
+              <div id="sugestoes-carro-2" class="lista-sugestoes"></div>
+            </div>
+          </div>
+
+          <div class="grid-cascata">
+            <div class="campo">
+              <label for="select-marca-carro-2">1. Marca</label>
+              <select id="select-marca-carro-2"></select>
+            </div>
+            <div class="campo">
+              <label for="select-modelo-carro-2">2. Modelo</label>
+              <select id="select-modelo-carro-2"></select>
+            </div>
+            <div class="campo">
+              <label for="select-ano-carro-2">3. Ano</label>
+              <select id="select-ano-carro-2"></select>
+            </div>
+            <div class="campo">
+              <label for="select-spec-carro-2">4. Versão / Especificação</label>
+              <select id="select-spec-carro-2"></select>
+            </div>
+          </div>
         </div>
       </div>
 
