@@ -14,136 +14,191 @@
 <body>
   <header class="topo">
     <div class="container topo-conteudo">
-      <div>
-        <h1>Auto<span>Compara</span></h1>
-        <p class="subtitulo">Comparador técnico com preço FIPE, prós e contras reais</p>
+      <div class="marca-site">
+        <div class="logo-linha">
+          <span class="logo-icone">AC</span>
+          <h1>Auto<span>Compara</span></h1>
+        </div>
+        <p class="subtitulo">Comparador técnico com Tabela FIPE, eficiência e análise real</p>
       </div>
-      <nav class="abas">
+      <nav class="abas" aria-label="Modo de comparação">
         <button class="aba-btn ativa" data-aba="modelos">Comparar Modelos</button>
         <button class="aba-btn" data-aba="marcas">Comparar Marcas</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <div id="barra-sticky" class="barra-sticky" aria-hidden="true">
+    <div class="container sticky-conteudo">
+      <div class="sticky-item sticky-v1">
+        <span class="ponto-cor v1"></span>
+        <div class="sticky-info">
+          <strong id="sticky-v1-nome">—</strong>
+          <span id="sticky-v1-preco">—</span>
+        </div>
+      </div>
+      <span class="sticky-vs">VS</span>
+      <div class="sticky-item sticky-v2">
+        <span class="ponto-cor v2"></span>
+        <div class="sticky-info">
+          <strong id="sticky-v2-nome">—</strong>
+          <span id="sticky-v2-preco">—</span>
+        </div>
+      </div>
+      <button type="button" id="btn-sticky-topo" class="btn-sticky-topo">↑ Alterar</button>
+    </div>
+  </div>
+
+  <main class="container principal">
     <section id="secao-modelos" class="secao ativa">
-      <div class="painel-filtros">
-        <div class="grupo-filtro">
-          <span class="filtro-label">Propulsão:</span>
-          <div class="filtros-pills" id="filtros-propulsao">
-            <button class="prop-btn ativa" data-prop="Todos">Todos</button>
-            <button class="prop-btn prop-eletrico" data-prop="Elétrico">Elétrico</button>
-            <button class="prop-btn prop-hibrido" data-prop="Híbrido">Híbrido</button>
-            <button class="prop-btn" data-prop="Combustão">Combustão</button>
-          </div>
-        </div>
-
-        <div class="grupo-filtro">
-          <span class="filtro-label">Categoria:</span>
-          <div class="filtros-pills" id="filtros-categoria">
-            <button class="cat-btn ativa" data-cat="Todos">Todos</button>
-            <button class="cat-btn" data-cat="Hatch">Hatches</button>
-            <button class="cat-btn" data-cat="Sedan">Sedans</button>
-            <button class="cat-btn" data-cat="SUV">SUVs</button>
-            <button class="cat-btn" data-cat="Picape">Picapes</button>
-            <button class="cat-btn" data-cat="Esportivo">Esportivos</button>
-          </div>
-        </div>
-
-        <div class="barra-status-filtro">
-          <span id="contador-modelos" class="contador-modelos"></span>
-          <button id="btn-compartilhar" class="btn-secundario btn-link">Copiar link da comparação</button>
-        </div>
-      </div>
-
-      <div class="comparador-seletores">
-        <div class="painel-lado" id="painel-lado-1">
-          <div class="lado-topo">
-            <span class="lado-titulo">Veículo 1</span>
-            <div class="busca-wrapper">
-              <input type="search" id="busca-carro-1" class="input-busca" placeholder="Busca rápida (ex: Corolla 2021, Dolphin...)" autocomplete="off">
-              <div id="sugestoes-carro-1" class="lista-sugestoes"></div>
+      <div class="bloco">
+        <div class="bloco-corpo filtros-rapidos-corpo">
+          <div class="grupo-filtro">
+            <span class="filtro-label">Propulsão</span>
+            <div class="filtros-pills" id="filtros-propulsao">
+              <button class="prop-btn ativa" data-prop="Todos">Todos</button>
+              <button class="prop-btn prop-eletrico" data-prop="Elétrico">Elétrico</button>
+              <button class="prop-btn prop-hibrido" data-prop="Híbrido">Híbrido</button>
+              <button class="prop-btn" data-prop="Combustão">Combustão</button>
             </div>
           </div>
 
-          <div class="grid-cascata">
-            <div class="campo">
-              <label for="select-marca-carro-1">1. Marca</label>
-              <select id="select-marca-carro-1"></select>
-            </div>
-            <div class="campo">
-              <label for="select-modelo-carro-1">2. Modelo</label>
-              <select id="select-modelo-carro-1"></select>
-            </div>
-            <div class="campo">
-              <label for="select-ano-carro-1">3. Ano</label>
-              <select id="select-ano-carro-1"></select>
-            </div>
-            <div class="campo">
-              <label for="select-spec-carro-1">4. Versão / Especificação</label>
-              <select id="select-spec-carro-1"></select>
-            </div>
-          </div>
-        </div>
-
-        <div class="coluna-inverter">
-          <button id="btn-inverter" class="btn-secundario btn-inverter" title="Inverter veículos">⇄</button>
-        </div>
-
-        <div class="painel-lado" id="painel-lado-2">
-          <div class="lado-topo">
-            <span class="lado-titulo">Veículo 2</span>
-            <div class="busca-wrapper">
-              <input type="search" id="busca-carro-2" class="input-busca" placeholder="Busca rápida (ex: Civic 2021, Haval H6...)" autocomplete="off">
-              <div id="sugestoes-carro-2" class="lista-sugestoes"></div>
+          <div class="grupo-filtro">
+            <span class="filtro-label">Categoria</span>
+            <div class="filtros-pills" id="filtros-categoria">
+              <button class="cat-btn ativa" data-cat="Todos">Todos</button>
+              <button class="cat-btn" data-cat="Hatch">Hatches</button>
+              <button class="cat-btn" data-cat="Sedan">Sedans</button>
+              <button class="cat-btn" data-cat="SUV">SUVs</button>
+              <button class="cat-btn" data-cat="Picape">Picapes</button>
+              <button class="cat-btn" data-cat="Esportivo">Esportivos</button>
             </div>
           </div>
 
-          <div class="grid-cascata">
-            <div class="campo">
-              <label for="select-marca-carro-2">1. Marca</label>
-              <select id="select-marca-carro-2"></select>
-            </div>
-            <div class="campo">
-              <label for="select-modelo-carro-2">2. Modelo</label>
-              <select id="select-modelo-carro-2"></select>
-            </div>
-            <div class="campo">
-              <label for="select-ano-carro-2">3. Ano</label>
-              <select id="select-ano-carro-2"></select>
-            </div>
-            <div class="campo">
-              <label for="select-spec-carro-2">4. Versão / Especificação</label>
-              <select id="select-spec-carro-2"></select>
+          <div class="barra-status-filtro">
+            <span id="contador-modelos" class="contador-modelos"></span>
+            <div class="acoes-topo-filtro">
+              <button type="button" id="btn-toggle-seletores" class="btn-secundario btn-compacto btn-mobile-toggle" aria-expanded="true">Recolher seletores ▲</button>
+              <button type="button" id="btn-compartilhar" class="btn-secundario btn-compacto">Copiar link</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="atalhos-box">
-        <span class="atalhos-titulo">Comparações populares:</span>
-        <button class="atalho-btn" data-c1="byd-dolphin-mini" data-c2="renault-kwid-etech">Dolphin Mini vs Kwid E-Tech</button>
-        <button class="atalho-btn" data-c1="byd-dolphin-gs" data-c2="gwm-ora-03-skin">Dolphin vs Ora 03</button>
-        <button class="atalho-btn" data-c1="byd-song-plus" data-c2="gwm-haval-h6-phev19">Song Plus vs Haval H6</button>
-        <button class="atalho-btn" data-c1="toyota-corolla-cross-hybrid" data-c2="byd-song-pro-gs">Corolla Cross Hybrid vs Song Pro</button>
-        <button class="atalho-btn" data-c1="onix-ltz-turbo" data-c2="hb20-platinum-tgdi">Onix vs HB20</button>
+      <div class="bloco" id="bloco-seletores">
+        <div class="bloco-cabecalho">
+          <div>
+            <span class="bloco-eyebrow">Configuração</span>
+            <h2 class="bloco-titulo">Selecione os veículos para comparar</h2>
+          </div>
+          <button type="button" id="btn-inverter" class="btn-secundario btn-compacto" title="Inverter veículos">⇄ Inverter lados</button>
+        </div>
+
+        <div class="bloco-corpo" id="conteudo-seletores">
+          <div class="comparador-seletores">
+            <div class="painel-lado lado-1">
+              <div class="lado-topo">
+                <div class="lado-identificador">
+                  <span class="tag-veiculo v1">Veículo 1</span>
+                  <span class="lado-dica">Coluna esquerda</span>
+                </div>
+                <div class="busca-wrapper">
+                  <input type="search" id="busca-carro-1" class="input-busca" placeholder="Busca rápida (ex: Corolla 2021, Dolphin...)" autocomplete="off">
+                  <div id="sugestoes-carro-1" class="lista-sugestoes"></div>
+                </div>
+              </div>
+
+              <div class="grid-cascata">
+                <div class="campo">
+                  <label for="select-marca-carro-1">1. Marca</label>
+                  <select id="select-marca-carro-1"></select>
+                </div>
+                <div class="campo">
+                  <label for="select-modelo-carro-1">2. Modelo</label>
+                  <select id="select-modelo-carro-1"></select>
+                </div>
+                <div class="campo">
+                  <label for="select-ano-carro-1">3. Ano</label>
+                  <select id="select-ano-carro-1"></select>
+                </div>
+                <div class="campo">
+                  <label for="select-spec-carro-1">4. Versão / Especificação</label>
+                  <select id="select-spec-carro-1"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="painel-lado lado-2">
+              <div class="lado-topo">
+                <div class="lado-identificador">
+                  <span class="tag-veiculo v2">Veículo 2</span>
+                  <span class="lado-dica">Coluna direita</span>
+                </div>
+                <div class="busca-wrapper">
+                  <input type="search" id="busca-carro-2" class="input-busca" placeholder="Busca rápida (ex: Civic 2021, Haval H6...)" autocomplete="off">
+                  <div id="sugestoes-carro-2" class="lista-sugestoes"></div>
+                </div>
+              </div>
+
+              <div class="grid-cascata">
+                <div class="campo">
+                  <label for="select-marca-carro-2">1. Marca</label>
+                  <select id="select-marca-carro-2"></select>
+                </div>
+                <div class="campo">
+                  <label for="select-modelo-carro-2">2. Modelo</label>
+                  <select id="select-modelo-carro-2"></select>
+                </div>
+                <div class="campo">
+                  <label for="select-ano-carro-2">3. Ano</label>
+                  <select id="select-ano-carro-2"></select>
+                </div>
+                <div class="campo">
+                  <label for="select-spec-carro-2">4. Versão / Especificação</label>
+                  <select id="select-spec-carro-2"></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="atalhos-box">
+            <span class="atalhos-titulo">Comparações populares:</span>
+            <div class="atalhos-lista">
+              <button type="button" class="atalho-btn" data-c1="byd-dolphin-mini" data-c2="renault-kwid-etech">Dolphin Mini vs Kwid E-Tech</button>
+              <button type="button" class="atalho-btn" data-c1="byd-dolphin-gs" data-c2="gwm-ora-03-skin">Dolphin vs Ora 03</button>
+              <button type="button" class="atalho-btn" data-c1="byd-song-plus" data-c2="gwm-haval-h6-phev19">Song Plus vs Haval H6</button>
+              <button type="button" class="atalho-btn" data-c1="toyota-corolla-cross-hybrid" data-c2="byd-song-pro-gs">Corolla Cross vs Song Pro</button>
+              <button type="button" class="atalho-btn" data-c1="onix-ltz-turbo" data-c2="hb20-platinum-tgdi">Onix vs HB20</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div id="resultado-modelos" class="grid-comparacao"></div>
+      <div id="resultado-modelos" class="blocos-comparacao"></div>
     </section>
 
     <section id="secao-marcas" class="secao">
-      <div class="seletores-box">
-        <div class="campo">
-          <label for="select-marca-1">Marca 1</label>
-          <select id="select-marca-1"></select>
+      <div class="bloco">
+        <div class="bloco-cabecalho">
+          <div>
+            <span class="bloco-eyebrow">Montadoras</span>
+            <h2 class="bloco-titulo">Compare manutenção, revenda e pós-venda</h2>
+          </div>
         </div>
-        <div class="campo">
-          <label for="select-marca-2">Marca 2</label>
-          <select id="select-marca-2"></select>
+        <div class="bloco-corpo">
+          <div class="seletores-marcas-grid">
+            <div class="campo">
+              <label for="select-marca-1">Montadora 1</label>
+              <select id="select-marca-1"></select>
+            </div>
+            <div class="campo">
+              <label for="select-marca-2">Montadora 2</label>
+              <select id="select-marca-2"></select>
+            </div>
+          </div>
         </div>
       </div>
-      <div id="resultado-marcas" class="grid-comparacao"></div>
+      <div id="resultado-marcas" class="blocos-comparacao"></div>
     </section>
   </main>
 
