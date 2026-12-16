@@ -1,3 +1,4 @@
+const secaoModelos = document.getElementById("secao-modelos");
 const resultadoModelos = document.getElementById("resultado-modelos");
 const btnInverter = document.getElementById("btn-inverter");
 const btnCompartilhar = document.getElementById("btn-compartilhar");
@@ -47,41 +48,24 @@ let propulsaoAtual = "Todos";
 let categoriaAtual = "Todos";
 
 const MODELOS_COMPOSTOS = [
-  "Dolphin Mini",
-  "Song Plus",
-  "Song Pro",
-  "Sealion 7",
-  "Atto 2",
-  "Ora 03",
-  "Ora 5",
-  "Haval H6",
-  "Tank 300",
-  "Corolla Cross",
-  "Yaris Cross",
-  "Yaris Sedan",
-  "Onix Plus",
-  "Tiggo 5X",
-  "Tiggo 7",
-  "Tiggo 8",
-  "Q6 e-tron",
-  "A6 Sportback e-tron",
-  "A6 e-tron",
-  "e-tron GT",
-  "Macan 4",
-  "Cayenne Electric",
-  "Aion UT",
-  "Aion V",
-  "Mustang Mach-E",
-  "Eclipse Cross",
-  "Blazer EV",
-  "Equinox EV",
-  "Ioniq 5",
-  "Omoda E5",
-  "Omoda 5",
-  "Omoda 7",
-  "Jaecoo 5",
-  "Jaecoo 7"
+  "Dolphin Mini", "Song Plus", "Song Pro", "Sealion 7", "Atto 2",
+  "Ora 03", "Ora 5", "Haval H6", "Tank 300",
+  "Corolla Cross", "Yaris Cross", "Yaris Sedan", "Onix Plus",
+  "Tiggo 5X", "Tiggo 7", "Tiggo 8",
+  "Q6 e-tron", "A6 Sportback e-tron", "A6 e-tron", "e-tron GT",
+  "Macan 4", "Cayenne Electric", "Aion UT", "Aion V",
+  "Mustang Mach-E", "Eclipse Cross", "Blazer EV", "Equinox EV",
+  "Ioniq 5", "Omoda E5", "Omoda 5", "Omoda 7", "Jaecoo 5", "Jaecoo 7"
 ];
+
+const CRITERIOS_MARCA = [
+  { nome: "Manutenção", nota: "manutencaoNota", texto: "manutencaoTexto" },
+  { nome: "Revenda", nota: "revendaNota", texto: "revendaTexto" },
+  { nome: "Rede", nota: "redeNota", texto: "redeTexto" },
+  { nome: "Pós-venda", nota: "posVendaNota", texto: "posVendaTexto" }
+];
+
+const ordenarTexto = (a, b) => a.localeCompare(b, "pt-BR");
 
 function normalizarTexto(texto) {
   return String(texto || "")
@@ -92,7 +76,11 @@ function normalizarTexto(texto) {
 }
 
 function formatarMoeda(valor) {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+  return valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0
+  });
 }
 
 function extrairModeloEVersao(carro) {
@@ -101,9 +89,11 @@ function extrairModeloEVersao(carro) {
   }
 
   const nome = carro.modelo.trim();
-  const composto = MODELOS_COMPOSTOS.find(
-    (prefixo) => nome.toLowerCase() === prefixo.toLowerCase() || nome.toLowerCase().startsWith(prefixo.toLowerCase() + " ")
-  );
+  const nomeLower = nome.toLowerCase();
+  const composto = MODELOS_COMPOSTOS.find((prefixo) => {
+    const prefixoLower = prefixo.toLowerCase();
+    return nomeLower === prefixoLower || nomeLower.startsWith(`${prefixoLower} `);
+  });
 
   if (composto) {
     const resto = nome.slice(composto.length).trim();
@@ -115,16 +105,18 @@ function extrairModeloEVersao(carro) {
 
   const partes = nome.split(" ");
   if (partes.length === 1) {
-    return {
-      modeloBase: partes[0],
-      versao: `Padrão (${carro.potencia} cv)`
-    };
+    return { modeloBase: partes[0], versao: `Padrão (${carro.potencia} cv)` };
   }
 
-  return {
-    modeloBase: partes[0],
-    versao: partes.slice(1).join(" ")
-  };
+  return { modeloBase: partes[0], versao: partes.slice(1).join(" ") };
+}
+
+function criarItemCatalogo(carro, extras, modeloBase, versao) {
+  const item = { ...carro, ...extras, modeloBase, versao };
+  item._textoBusca = normalizarTexto(
+    `${item.marca} ${item.modelo} ${item.modeloBase} ${item.versao} ${item.ano} ${item.propulsao} ${item.categoria}`
+  );
+  return item;
 }
 
 function montarCatalogoNormalizado() {
@@ -135,29 +127,17 @@ function montarCatalogoNormalizado() {
 
     if (carro.precosPorAno && typeof carro.precosPorAno === "object") {
       Object.entries(carro.precosPorAno).forEach(([anoStr, infoAno]) => {
-        const anoNum = Number(anoStr);
-        const preco = typeof infoAno === "number" ? infoAno : infoAno.preco;
-        const codigoFipe = typeof infoAno === "object" ? (infoAno.codigoFipe || carro.codigoFipe || "") : (carro.codigoFipe || "");
-        const mesReferencia = typeof infoAno === "object" ? (infoAno.mesReferencia || carro.mesReferencia || "") : (carro.mesReferencia || "");
-        const idAno = anoNum === carro.ano ? carro.id : `${carro.id}-${anoNum}`;
+        const ano = Number(anoStr);
+        const ehObjeto = typeof infoAno === "object" && infoAno !== null;
+        const preco = ehObjeto ? infoAno.preco : infoAno;
+        const codigoFipe = (ehObjeto && infoAno.codigoFipe) || carro.codigoFipe || "";
+        const mesReferencia = (ehObjeto && infoAno.mesReferencia) || carro.mesReferencia || "";
+        const id = ano === carro.ano ? carro.id : `${carro.id}-${ano}`;
 
-        lista.push({
-          ...carro,
-          id: idAno,
-          ano: anoNum,
-          preco,
-          codigoFipe,
-          mesReferencia,
-          modeloBase,
-          versao
-        });
+        lista.push(criarItemCatalogo(carro, { id, ano, preco, codigoFipe, mesReferencia }, modeloBase, versao));
       });
     } else {
-      lista.push({
-        ...carro,
-        modeloBase,
-        versao
-      });
+      lista.push(criarItemCatalogo(carro, {}, modeloBase, versao));
     }
   });
 
@@ -165,12 +145,37 @@ function montarCatalogoNormalizado() {
 }
 
 const CATALOGO = montarCatalogoNormalizado();
+const CATALOGO_MAP = new Map(CATALOGO.map((c) => [c.id, c]));
+const MARCAS_MAP = new Map(MARCAS.map((m) => [m.id, m]));
+
+function preencherSelect(selectEl, opcoes, valorPreferido) {
+  selectEl.innerHTML = "";
+  const preferido = String(valorPreferido ?? "");
+  let existe = false;
+
+  opcoes.forEach((opcao) => {
+    const ehObjeto = typeof opcao === "object" && opcao !== null;
+    const valor = String(ehObjeto ? opcao.value : opcao);
+    const texto = ehObjeto ? opcao.label : valor;
+    if (valor === preferido) existe = true;
+    selectEl.add(new Option(texto, valor));
+  });
+
+  selectEl.value = existe ? preferido : (selectEl.options[0]?.value || "");
+  return selectEl.value;
+}
+
+function selecionarPill(botoes, valor, dataKey) {
+  botoes.forEach((btn) => {
+    btn.classList.toggle("ativa", btn.dataset[dataKey] === valor);
+  });
+}
 
 function formatarRotuloSpec(carro) {
-  const detalheEficiencia = carro.propulsao === "Elétrico"
+  const eficiencia = carro.propulsao === "Elétrico"
     ? `${carro.autonomiaInmetro} km`
     : `${carro.consumoCidade} km/l`;
-  return `${carro.versao} • ${carro.propulsao} • ${carro.potencia} cv (${detalheEficiencia})`;
+  return `${carro.versao} • ${carro.propulsao} • ${carro.potencia} cv (${eficiencia})`;
 }
 
 function obterCatalogoFiltrado() {
@@ -193,52 +198,21 @@ function sincronizarLadoPorVeiculo(numeroLado, veiculoAlvo, listaBase = null) {
   const base = listaBase || obterCatalogoFiltrado();
   const ui = lados[numeroLado];
 
-  const marcasDisponiveis = [...new Set(base.map((c) => c.marca))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  ui.marca.innerHTML = "";
-  marcasDisponiveis.forEach((m) => ui.marca.add(new Option(m, m)));
+  const marcas = [...new Set(base.map((c) => c.marca))].sort(ordenarTexto);
+  const marcaSel = preencherSelect(ui.marca, marcas, veiculoAlvo.marca);
 
-  const marcaSelecionada = marcasDisponiveis.includes(veiculoAlvo.marca)
-    ? veiculoAlvo.marca
-    : marcasDisponiveis[0];
-  ui.marca.value = marcaSelecionada;
+  const daMarca = base.filter((c) => c.marca === marcaSel);
+  const modelos = [...new Set(daMarca.map((c) => c.modeloBase))].sort(ordenarTexto);
+  const modeloSel = preencherSelect(ui.modelo, modelos, veiculoAlvo.modeloBase);
 
-  const modelosDaMarca = [...new Set(
-    base.filter((c) => c.marca === marcaSelecionada).map((c) => c.modeloBase)
-  )].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  ui.modelo.innerHTML = "";
-  modelosDaMarca.forEach((mod) => ui.modelo.add(new Option(mod, mod)));
+  const doModelo = daMarca.filter((c) => c.modeloBase === modeloSel);
+  const anos = [...new Set(doModelo.map((c) => c.ano))].sort((a, b) => b - a);
+  const anoSel = Number(preencherSelect(ui.ano, anos, veiculoAlvo.ano));
 
-  const modeloSelecionado = modelosDaMarca.includes(veiculoAlvo.modeloBase)
-    ? veiculoAlvo.modeloBase
-    : modelosDaMarca[0];
-  ui.modelo.value = modeloSelecionado;
-
-  const anosDoModelo = [...new Set(
-    base
-      .filter((c) => c.marca === marcaSelecionada && c.modeloBase === modeloSelecionado)
-      .map((c) => c.ano)
-  )].sort((a, b) => b - a);
-  ui.ano.innerHTML = "";
-  anosDoModelo.forEach((ano) => ui.ano.add(new Option(String(ano), String(ano))));
-
-  const anoSelecionado = anosDoModelo.includes(veiculoAlvo.ano)
-    ? veiculoAlvo.ano
-    : anosDoModelo[0];
-  ui.ano.value = String(anoSelecionado);
-
-  const specsDoAno = base.filter(
-    (c) =>
-      c.marca === marcaSelecionada &&
-      c.modeloBase === modeloSelecionado &&
-      c.ano === anoSelecionado
-  );
-  ui.spec.innerHTML = "";
-  specsDoAno.forEach((carro) => ui.spec.add(new Option(formatarRotuloSpec(carro), carro.id)));
-
-  const idSelecionado = specsDoAno.some((c) => c.id === veiculoAlvo.id)
-    ? veiculoAlvo.id
-    : specsDoAno[0].id;
-  ui.spec.value = idSelecionado;
+  const specs = doModelo
+    .filter((c) => c.ano === anoSel)
+    .map((c) => ({ value: c.id, label: formatarRotuloSpec(c) }));
+  preencherSelect(ui.spec, specs, veiculoAlvo.id);
 }
 
 function atualizarCascataLado(numeroLado, nivelAlterado) {
@@ -247,8 +221,7 @@ function atualizarCascataLado(numeroLado, nivelAlterado) {
 
   if (nivelAlterado === "marca") {
     const marca = ui.marca.value;
-    const primeiroDaMarca = base.find((c) => c.marca === marca) || base[0];
-    sincronizarLadoPorVeiculo(numeroLado, primeiroDaMarca, base);
+    sincronizarLadoPorVeiculo(numeroLado, base.find((c) => c.marca === marca) || base[0], base);
     return;
   }
 
@@ -257,8 +230,7 @@ function atualizarCascataLado(numeroLado, nivelAlterado) {
     const modelo = ui.modelo.value;
     const anoAtual = Number(ui.ano.value);
     const candidatos = base.filter((c) => c.marca === marca && c.modeloBase === modelo);
-    const escolhido = candidatos.find((c) => c.ano === anoAtual) || candidatos[0];
-    sincronizarLadoPorVeiculo(numeroLado, escolhido, base);
+    sincronizarLadoPorVeiculo(numeroLado, candidatos.find((c) => c.ano === anoAtual) || candidatos[0], base);
     return;
   }
 
@@ -266,30 +238,34 @@ function atualizarCascataLado(numeroLado, nivelAlterado) {
     const marca = ui.marca.value;
     const modelo = ui.modelo.value;
     const novoAno = Number(ui.ano.value);
-    const carroAnterior = CATALOGO.find((c) => c.id === ui.spec.value);
-    const candidatos = base.filter(
-      (c) => c.marca === marca && c.modeloBase === modelo && c.ano === novoAno
-    );
-    const mesmaVersao = carroAnterior
-      ? candidatos.find((c) => c.versao === carroAnterior.versao)
-      : null;
+    const carroAnterior = CATALOGO_MAP.get(ui.spec.value);
+    const candidatos = base.filter((c) => c.marca === marca && c.modeloBase === modelo && c.ano === novoAno);
+    const mesmaVersao = carroAnterior ? candidatos.find((c) => c.versao === carroAnterior.versao) : null;
     sincronizarLadoPorVeiculo(numeroLado, mesmaVersao || candidatos[0], base);
   }
 }
 
 function aplicarFiltrosGlobais() {
   const base = obterCatalogoFiltrado();
-  const atual1 = CATALOGO.find((c) => c.id === lados[1].spec.value);
-  const atual2 = CATALOGO.find((c) => c.id === lados[2].spec.value);
+  const atual1 = CATALOGO_MAP.get(lados[1].spec.value);
+  const atual2 = CATALOGO_MAP.get(lados[2].spec.value);
 
-  const v1 = base.some((c) => c.id === atual1?.id) ? atual1 : base[0];
+  const v1 = atual1 && base.some((c) => c.id === atual1.id) ? atual1 : base[0];
   sincronizarLadoPorVeiculo(1, v1, base);
 
-  let v2 = base.some((c) => c.id === atual2?.id) ? atual2 : null;
+  let v2 = atual2 && base.some((c) => c.id === atual2.id) ? atual2 : null;
   if (!v2 || v2.id === v1.id) {
     v2 = base.find((c) => c.id !== v1.id) || base[0];
   }
   sincronizarLadoPorVeiculo(2, v2, base);
+}
+
+function resetarPillsParaTodos() {
+  propulsaoAtual = "Todos";
+  categoriaAtual = "Todos";
+  selecionarPill(botoesPropulsao, propulsaoAtual, "prop");
+  selecionarPill(botoesCategoria, categoriaAtual, "cat");
+  obterCatalogoFiltrado();
 }
 
 function configurarBuscaRapida(numeroLado) {
@@ -304,12 +280,11 @@ function configurarBuscaRapida(numeroLado) {
     }
 
     const palavras = termo.split(/\s+/);
-    const encontrados = CATALOGO.filter((c) => {
-      const alvo = normalizarTexto(`${c.marca} ${c.modelo} ${c.ano} ${c.propulsao} ${c.categoria}`);
-      return palavras.every((p) => alvo.includes(p));
-    }).slice(0, 8);
+    const encontrados = CATALOGO.filter((c) =>
+      palavras.every((p) => c._textoBusca.includes(p))
+    ).slice(0, 8);
 
-    if (encontrados.length === 0) {
+    if (!encontrados.length) {
       ui.sugestoes.innerHTML = `<div class="sugestao-item"><span class="sugestao-sub">Nenhum veículo encontrado.</span></div>`;
       ui.sugestoes.classList.add("aberta");
       return;
@@ -328,82 +303,34 @@ function configurarBuscaRapida(numeroLado) {
         `
       )
       .join("");
-
     ui.sugestoes.classList.add("aberta");
-
-    ui.sugestoes.querySelectorAll(".sugestao-item[data-id]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const escolhido = CATALOGO.find((c) => c.id === btn.dataset.id);
-        if (!escolhido) return;
-
-        resetarPillsParaTodos();
-        sincronizarLadoPorVeiculo(numeroLado, escolhido, CATALOGO);
-        ui.busca.value = "";
-        ui.sugestoes.classList.remove("aberta");
-        renderizarComparacaoModelos();
-      });
-    });
   });
 
-  document.addEventListener("click", (e) => {
-    if (!ui.busca.contains(e.target) && !ui.sugestoes.contains(e.target)) {
-      ui.sugestoes.classList.remove("aberta");
-    }
+  ui.sugestoes.addEventListener("click", (e) => {
+    const btn = e.target.closest(".sugestao-item[data-id]");
+    if (!btn) return;
+    const escolhido = CATALOGO_MAP.get(btn.dataset.id);
+    if (!escolhido) return;
+
+    resetarPillsParaTodos();
+    sincronizarLadoPorVeiculo(numeroLado, escolhido, CATALOGO);
+    ui.busca.value = "";
+    ui.sugestoes.classList.remove("aberta");
+    renderizarComparacaoModelos();
   });
 }
 
-function resetarPillsParaTodos() {
-  botoesPropulsao.forEach((b) => b.classList.remove("ativa"));
-  botoesPropulsao[0].classList.add("ativa");
-  propulsaoAtual = "Todos";
-
-  botoesCategoria.forEach((b) => b.classList.remove("ativa"));
-  botoesCategoria[0].classList.add("ativa");
-  categoriaAtual = "Todos";
-  obterCatalogoFiltrado();
-}
-
-function iniciarDados() {
-  MARCAS.forEach((marca) => {
-    selectMarca1.add(new Option(marca.nome, marca.id));
-    selectMarca2.add(new Option(marca.nome, marca.id));
-  });
-
-  const params = new URLSearchParams(window.location.search);
-  const c1 = params.get("c1");
-  const c2 = params.get("c2");
-
-  const base = obterCatalogoFiltrado();
-  const carro1 = CATALOGO.find((c) => c.id === c1) || base[0];
-  const carro2 = CATALOGO.find((c) => c.id === c2 && c.id !== carro1.id) || base[1] || base[0];
-
-  sincronizarLadoPorVeiculo(1, carro1, base);
-  sincronizarLadoPorVeiculo(2, carro2, base);
-
-  selectMarca1.value = MARCAS[0].id;
-  selectMarca2.value = MARCAS[1].id;
-}
-
-function atualizarSeoEUrl(carro1, carro2) {
-  const url = new URL(window.location);
-  url.searchParams.set("c1", carro1.id);
-  url.searchParams.set("c2", carro2.id);
-  window.history.replaceState({}, "", url);
-
-  document.title = `${carro1.marca} ${carro1.modelo} (${carro1.ano}) vs ${carro2.marca} ${carro2.modelo} (${carro2.ano}) | AutoCompara`;
-
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) {
-    metaDesc.setAttribute(
-      "content",
-      `Compare ${carro1.marca} ${carro1.modelo} ${carro1.ano} e ${carro2.marca} ${carro2.modelo} ${carro2.ano}: preço Tabela FIPE, autonomia/consumo, potência e pontos positivos e negativos.`
-    );
+function obterMetricasEficiencia(carro) {
+  if (carro.propulsao === "Elétrico") {
+    return [
+      { label: "Autonomia (Inmetro)", valor: `${carro.autonomiaInmetro} km`, num: carro.autonomiaInmetro },
+      { label: "Capacidade da Bateria", valor: `${carro.bateriaKwh} kWh`, num: carro.bateriaKwh }
+    ];
   }
-
-  stickyV1Nome.textContent = `${carro1.marca} ${carro1.modelo} (${carro1.ano})`;
-  stickyV1Preco.textContent = formatarMoeda(carro1.preco);
-  stickyV2Nome.textContent = `${carro2.marca} ${carro2.modelo} (${carro2.ano})`;
-  stickyV2Preco.textContent = formatarMoeda(carro2.preco);
+  return [
+    { label: "Consumo Cidade (Gas.)", valor: `${carro.consumoCidade} km/l`, num: carro.consumoCidade },
+    { label: "Consumo Estrada (Gas.)", valor: `${carro.consumoEstrada} km/l`, num: carro.consumoEstrada }
+  ];
 }
 
 function classePropulsao(propulsao) {
@@ -418,136 +345,78 @@ function calcularSelosVitoria(carro, rival) {
   if (carro.potencia > rival.potencia) selos.push("Mais potente");
   if (carro.portaMalas > rival.portaMalas) selos.push("Maior porta-malas");
 
-  if (carro.propulsao === "Elétrico" && rival.propulsao === "Elétrico") {
-    if (carro.autonomiaInmetro > rival.autonomiaInmetro) selos.push("Maior autonomia");
-  } else if (carro.propulsao !== "Elétrico" && rival.propulsao !== "Elétrico") {
-    if (carro.consumoCidade > rival.consumoCidade) selos.push("Mais econômico");
+  const ev1 = carro.propulsao === "Elétrico";
+  const ev2 = rival.propulsao === "Elétrico";
+  if (ev1 === ev2) {
+    const ef1 = obterMetricasEficiencia(carro)[0].num;
+    const ef2 = obterMetricasEficiencia(rival)[0].num;
+    if (ef1 > ef2) selos.push(ev1 ? "Maior autonomia" : "Mais econômico");
   }
 
-  if (selos.length === 0) return "";
+  if (!selos.length) return "";
   return `<div class="selos-vitoria">${selos.map((s) => `<span class="selo-destaque">✓ ${s}</span>`).join("")}</div>`;
 }
 
-function renderizarTopoVeiculo(carro, rival, ladoClasse, rotuloLado) {
-  const ganhouPreco = carro.preco < rival.preco ? "vencedor" : "";
-  const infoFipe = carro.codigoFipe
-    ? `<div class="meta-fipe">FIPE ${carro.codigoFipe} • Ref. ${carro.mesReferencia}</div>`
-    : "";
-
+function renderizarTopoCard({
+  badgesHtml,
+  ladoClasse,
+  rotuloLado,
+  titulo,
+  subtitulo = "",
+  destaqueLabel,
+  destaqueValor,
+  destaqueMeta = "",
+  venceuDestaque = false,
+  selosHtml = ""
+}) {
   return `
     <div class="comp-col-topo ${ladoClasse}">
       <div>
         <div class="card-topo-linha1">
-          <div class="badges-linha">
-            <span class="badge-marca">${carro.marca}</span>
-            <span class="badge-prop ${classePropulsao(carro.propulsao)}">${carro.propulsao}</span>
-            <span class="badge-cat">${carro.categoria}</span>
-          </div>
+          <div class="badges-linha">${badgesHtml}</div>
           <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
         </div>
-        <h2 class="veiculo-titulo">${carro.modelo}</h2>
-        <div class="veiculo-subtitulo-ano">Ano ${carro.ano}</div>
+        <h2 class="veiculo-titulo">${titulo}</h2>
+        ${subtitulo ? `<div class="veiculo-subtitulo-ano">${subtitulo}</div>` : ""}
       </div>
 
       <div>
-        <div class="preco-fipe-bloco ${ganhouPreco}">
+        <div class="preco-fipe-bloco ${venceuDestaque ? "vencedor" : ""}">
           <div>
-            <span class="preco-fipe-label">Preço Tabela FIPE</span>
-            <span class="preco-fipe-valor">${formatarMoeda(carro.preco)}</span>
+            <span class="preco-fipe-label">${destaqueLabel}</span>
+            <span class="preco-fipe-valor">${destaqueValor}</span>
           </div>
-          ${infoFipe}
+          ${destaqueMeta}
         </div>
-        ${calcularSelosVitoria(carro, rival)}
+        ${selosHtml}
       </div>
     </div>
   `;
 }
 
-function renderizarLinhaTabela(label1, valor1, vence1, label2, valor2, vence2) {
+function renderizarCelulaTabela(label, valor, ladoClasse, vence) {
+  return `
+    <td class="${ladoClasse} ${vence ? "vencedor" : ""}">
+      <div class="spec-linha">
+        <span class="spec-label">${label}</span>
+        <span class="spec-valor">${valor}</span>
+      </div>
+    </td>
+  `;
+}
+
+function renderizarLinhaComparada(item1, item2, comparar = true) {
+  const vence1 = Boolean(comparar && item1.num > item2.num);
+  const vence2 = Boolean(comparar && item2.num > item1.num);
   return `
     <tr>
-      <td class="v1 ${vence1 ? "vencedor" : ""}">
-        <div class="spec-linha">
-          <span class="spec-label">${label1}</span>
-          <span class="spec-valor">${valor1}</span>
-        </div>
-      </td>
-      <td class="v2 ${vence2 ? "vencedor" : ""}">
-        <div class="spec-linha">
-          <span class="spec-label">${label2}</span>
-          <span class="spec-valor">${valor2}</span>
-        </div>
-      </td>
+      ${renderizarCelulaTabela(item1.label, item1.valor, "v1", vence1)}
+      ${renderizarCelulaTabela(item2.label, item2.valor, "v2", vence2)}
     </tr>
   `;
 }
 
-function renderizarLinhasTabelaModelos(c1, c2) {
-  let linhas = "";
-
-  linhas += renderizarLinhaTabela("Motorização", c1.motor, false, "Motorização", c2.motor, false);
-  linhas += renderizarLinhaTabela(
-    "Potência",
-    `${c1.potencia} cv`,
-    c1.potencia > c2.potencia,
-    "Potência",
-    `${c2.potencia} cv`,
-    c2.potencia > c1.potencia
-  );
-  linhas += renderizarLinhaTabela("Câmbio", c1.cambio, false, "Câmbio", c2.cambio, false);
-
-  const ev1 = c1.propulsao === "Elétrico";
-  const ev2 = c2.propulsao === "Elétrico";
-
-  const ef1Label1 = ev1 ? "Autonomia (Inmetro)" : "Consumo Cidade (Gas.)";
-  const ef1Valor1 = ev1 ? `${c1.autonomiaInmetro} km` : `${c1.consumoCidade} km/l`;
-  const ef1Label2 = ev2 ? "Autonomia (Inmetro)" : "Consumo Cidade (Gas.)";
-  const ef1Valor2 = ev2 ? `${c2.autonomiaInmetro} km` : `${c2.consumoCidade} km/l`;
-
-  const venceEf1A = ev1 && ev2 ? c1.autonomiaInmetro > c2.autonomiaInmetro : (!ev1 && !ev2 ? c1.consumoCidade > c2.consumoCidade : false);
-  const venceEf1B = ev1 && ev2 ? c2.autonomiaInmetro > c1.autonomiaInmetro : (!ev1 && !ev2 ? c2.consumoCidade > c1.consumoCidade : false);
-
-  linhas += renderizarLinhaTabela(ef1Label1, ef1Valor1, venceEf1A, ef1Label2, ef1Valor2, venceEf1B);
-
-  const ef2Label1 = ev1 ? "Capacidade da Bateria" : "Consumo Estrada (Gas.)";
-  const ef2Valor1 = ev1 ? `${c1.bateriaKwh} kWh` : `${c1.consumoEstrada} km/l`;
-  const ef2Label2 = ev2 ? "Capacidade da Bateria" : "Consumo Estrada (Gas.)";
-  const ef2Valor2 = ev2 ? `${c2.bateriaKwh} kWh` : `${c2.consumoEstrada} km/l`;
-
-  const venceEf2A = ev1 && ev2 ? c1.bateriaKwh > c2.bateriaKwh : (!ev1 && !ev2 ? c1.consumoEstrada > c2.consumoEstrada : false);
-  const venceEf2B = ev1 && ev2 ? c2.bateriaKwh > c1.bateriaKwh : (!ev1 && !ev2 ? c2.consumoEstrada > c1.consumoEstrada : false);
-
-  linhas += renderizarLinhaTabela(ef2Label1, ef2Valor1, venceEf2A, ef2Label2, ef2Valor2, venceEf2B);
-
-  if (c1.autonomiaEletrica || c2.autonomiaEletrica) {
-    const valModEl1 = c1.autonomiaEletrica ? `${c1.autonomiaEletrica} km` : (ev1 ? "100% Elétrico" : "Não possui");
-    const valModEl2 = c2.autonomiaEletrica ? `${c2.autonomiaEletrica} km` : (ev2 ? "100% Elétrico" : "Não possui");
-    const venceMod1 = Boolean(c1.autonomiaEletrica && c2.autonomiaEletrica && c1.autonomiaEletrica > c2.autonomiaEletrica);
-    const venceMod2 = Boolean(c1.autonomiaEletrica && c2.autonomiaEletrica && c2.autonomiaEletrica > c1.autonomiaEletrica);
-
-    linhas += renderizarLinhaTabela(
-      "Autonomia Modo Elétrico",
-      valModEl1,
-      venceMod1,
-      "Autonomia Modo Elétrico",
-      valModEl2,
-      venceMod2
-    );
-  }
-
-  linhas += renderizarLinhaTabela(
-    "Porta-malas / Caçamba",
-    `${c1.portaMalas} litros`,
-    c1.portaMalas > c2.portaMalas,
-    "Porta-malas / Caçamba",
-    `${c2.portaMalas} litros`,
-    c2.portaMalas > c1.portaMalas
-  );
-
-  return linhas;
-}
-
-function renderizarColunaAnalise(titulo, positivos, negativos, ladoClasse) {
+function renderizarColunaAnalise({ titulo, positivos, negativos, ladoClasse, rotuloPos, rotuloNeg }) {
   const listaPos = positivos.map((item) => `<li>+ ${item}</li>`).join("");
   const listaNeg = negativos.map((item) => `<li>- ${item}</li>`).join("");
 
@@ -555,184 +424,289 @@ function renderizarColunaAnalise(titulo, positivos, negativos, ladoClasse) {
     <div class="comp-col-analise ${ladoClasse}">
       <div class="analise-subtitulo-veiculo">${titulo}</div>
       <div class="bloco-pontos positivos">
-        <h3>Pontos Positivos</h3>
+        <h3>${rotuloPos}</h3>
         <ul class="lista-pontos">${listaPos}</ul>
       </div>
       <div class="bloco-pontos negativos">
-        <h3>Pontos Negativos / Atenção</h3>
+        <h3>${rotuloNeg}</h3>
         <ul class="lista-pontos">${listaNeg}</ul>
       </div>
     </div>
   `;
 }
 
-function renderizarComparacaoModelos() {
-  const c1 = CATALOGO.find((c) => c.id === lados[1].spec.value) || CATALOGO[0];
-  const c2 = CATALOGO.find((c) => c.id === lados[2].spec.value) || CATALOGO[1];
-
-  resultadoModelos.innerHTML = `
-    <div class="card-comparacao-unificado" id="bloco-placar">
-      <div class="comp-cabecalho-duplo">
-        ${renderizarTopoVeiculo(c1, c2, "v1", "Veículo 1")}
-        ${renderizarTopoVeiculo(c2, c1, "v2", "Veículo 2")}
-      </div>
-
-      <div class="comp-faixa-secao">Ficha Técnica</div>
-
-      <table class="tabela-comparacao">
-        <tbody>
-          ${renderizarLinhasTabelaModelos(c1, c2)}
-        </tbody>
-      </table>
-
-      <div class="comp-faixa-secao">Pontos Positivos e Atenção</div>
-
-      <div class="comp-analise-dupla">
-        ${renderizarColunaAnalise(`${c1.marca} ${c1.modelo} (${c1.ano})`, c1.positivos, c1.negativos, "v1")}
-        ${renderizarColunaAnalise(`${c2.marca} ${c2.modelo} (${c2.ano})`, c2.positivos, c2.negativos, "v2")}
-      </div>
+function renderizarCardComparacao({ id = "", topo1, topo2, tituloTabela, linhasTabela, tituloAnalise, analise1, analise2 }) {
+  const idAttr = id ? ` id="${id}"` : "";
+  return `
+    <div class="card-comparacao-unificado"${idAttr}>
+      <div class="comp-cabecalho-duplo">${topo1}${topo2}</div>
+      <div class="comp-faixa-secao">${tituloTabela}</div>
+      <table class="tabela-comparacao"><tbody>${linhasTabela}</tbody></table>
+      <div class="comp-faixa-secao">${tituloAnalise}</div>
+      <div class="comp-analise-dupla">${analise1}${analise2}</div>
     </div>
   `;
-
-  atualizarSeoEUrl(c1, c2);
 }
 
-function renderizarTopoMarca(marca, rival, ladoClasse, rotuloLado) {
-  const mediaMarca = ((marca.manutencaoNota + marca.revendaNota + marca.redeNota + marca.posVendaNota) / 4).toFixed(1);
-  const mediaRival = ((rival.manutencaoNota + rival.revendaNota + rival.redeNota + rival.posVendaNota) / 4).toFixed(1);
-  const venceuGeral = Number(mediaMarca) > Number(mediaRival) ? "vencedor" : "";
+function renderizarLinhasTabelaModelos(c1, c2) {
+  const ev1 = c1.propulsao === "Elétrico";
+  const ev2 = c2.propulsao === "Elétrico";
+  const ef1 = obterMetricasEficiencia(c1);
+  const ef2 = obterMetricasEficiencia(c2);
 
-  return `
-    <div class="comp-col-topo ${ladoClasse}">
-      <div>
-        <div class="card-topo-linha1">
-          <div class="badges-linha">
-            <span class="badge-marca">${marca.pais}</span>
-          </div>
-          <span class="tag-veiculo ${ladoClasse}">${rotuloLado}</span>
-        </div>
-        <h2 class="veiculo-titulo">${marca.nome}</h2>
-      </div>
+  let linhas =
+    renderizarLinhaComparada(
+      { label: "Motorização", valor: c1.motor },
+      { label: "Motorização", valor: c2.motor },
+      false
+    ) +
+    renderizarLinhaComparada(
+      { label: "Potência", valor: `${c1.potencia} cv`, num: c1.potencia },
+      { label: "Potência", valor: `${c2.potencia} cv`, num: c2.potencia }
+    ) +
+    renderizarLinhaComparada(
+      { label: "Câmbio", valor: c1.cambio },
+      { label: "Câmbio", valor: c2.cambio },
+      false
+    ) +
+    renderizarLinhaComparada(ef1[0], ef2[0], ev1 === ev2) +
+    renderizarLinhaComparada(ef1[1], ef2[1], ev1 === ev2);
 
-      <div class="preco-fipe-bloco ${venceuGeral}">
-        <div>
-          <span class="preco-fipe-label">Média Geral AutoCompara</span>
-          <span class="preco-fipe-valor">${mediaMarca} / 10</span>
-        </div>
-      </div>
-    </div>
-  `;
+  if (c1.autonomiaEletrica || c2.autonomiaEletrica) {
+    const formatarModoEl = (c, ehEl) =>
+      c.autonomiaEletrica ? `${c.autonomiaEletrica} km` : (ehEl ? "100% Elétrico" : "Não possui");
+
+    linhas += renderizarLinhaComparada(
+      { label: "Autonomia Modo Elétrico", valor: formatarModoEl(c1, ev1), num: c1.autonomiaEletrica || 0 },
+      { label: "Autonomia Modo Elétrico", valor: formatarModoEl(c2, ev2), num: c2.autonomiaEletrica || 0 },
+      Boolean(c1.autonomiaEletrica && c2.autonomiaEletrica)
+    );
+  }
+
+  linhas += renderizarLinhaComparada(
+    { label: "Porta-malas / Caçamba", valor: `${c1.portaMalas} litros`, num: c1.portaMalas },
+    { label: "Porta-malas / Caçamba", valor: `${c2.portaMalas} litros`, num: c2.portaMalas }
+  );
+
+  return linhas;
+}
+
+function definirVisibilidadeSticky(mostrar) {
+  barraSticky.classList.toggle("visivel", mostrar);
+  barraSticky.setAttribute("aria-hidden", String(!mostrar));
+}
+
+const observadorSticky = "IntersectionObserver" in window
+  ? new IntersectionObserver(
+      ([entry]) => {
+        const secaoAtiva = secaoModelos.classList.contains("ativa");
+        const passouTopo = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+        definirVisibilidadeSticky(secaoAtiva && passouTopo);
+      },
+      { threshold: 0 }
+    )
+  : null;
+
+function observarCabecalhoPlacar() {
+  if (!observadorSticky) return;
+  observadorSticky.disconnect();
+  const cabecalho = resultadoModelos.querySelector(".comp-cabecalho-duplo");
+  if (cabecalho) observadorSticky.observe(cabecalho);
+}
+
+function atualizarSeoEUrl(c1, c2) {
+  const url = new URL(window.location);
+  url.searchParams.set("c1", c1.id);
+  url.searchParams.set("c2", c2.id);
+  window.history.replaceState({}, "", url);
+
+  document.title = `${c1.marca} ${c1.modelo} (${c1.ano}) vs ${c2.marca} ${c2.modelo} (${c2.ano}) | AutoCompara`;
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    metaDesc.setAttribute(
+      "content",
+      `Compare ${c1.marca} ${c1.modelo} ${c1.ano} e ${c2.marca} ${c2.modelo} ${c2.ano}: preço Tabela FIPE, autonomia/consumo, potência e pontos positivos e negativos.`
+    );
+  }
+
+  stickyV1Nome.textContent = `${c1.marca} ${c1.modelo} (${c1.ano})`;
+  stickyV1Preco.textContent = formatarMoeda(c1.preco);
+  stickyV2Nome.textContent = `${c2.marca} ${c2.modelo} (${c2.ano})`;
+  stickyV2Preco.textContent = formatarMoeda(c2.preco);
+}
+
+function renderizarComparacaoModelos() {
+  const c1 = CATALOGO_MAP.get(lados[1].spec.value) || CATALOGO[0];
+  const c2 = CATALOGO_MAP.get(lados[2].spec.value) || CATALOGO[1] || CATALOGO[0];
+
+  const montarTopo = (carro, rival, ladoClasse, rotuloLado) =>
+    renderizarTopoCard({
+      badgesHtml: `
+        <span class="badge-marca">${carro.marca}</span>
+        <span class="badge-prop ${classePropulsao(carro.propulsao)}">${carro.propulsao}</span>
+        <span class="badge-cat">${carro.categoria}</span>
+      `,
+      ladoClasse,
+      rotuloLado,
+      titulo: carro.modelo,
+      subtitulo: `Ano ${carro.ano}`,
+      destaqueLabel: "Preço Tabela FIPE",
+      destaqueValor: formatarMoeda(carro.preco),
+      destaqueMeta: carro.codigoFipe ? `<div class="meta-fipe">FIPE ${carro.codigoFipe} • Ref. ${carro.mesReferencia}</div>` : "",
+      venceuDestaque: carro.preco < rival.preco,
+      selosHtml: calcularSelosVitoria(carro, rival)
+    });
+
+  const montarAnalise = (carro, ladoClasse) =>
+    renderizarColunaAnalise({
+      titulo: `${carro.marca} ${carro.modelo} (${carro.ano})`,
+      positivos: carro.positivos,
+      negativos: carro.negativos,
+      ladoClasse,
+      rotuloPos: "Pontos Positivos",
+      rotuloNeg: "Pontos Negativos / Atenção"
+    });
+
+  resultadoModelos.innerHTML = renderizarCardComparacao({
+    id: "bloco-placar",
+    topo1: montarTopo(c1, c2, "v1", "Veículo 1"),
+    topo2: montarTopo(c2, c1, "v2", "Veículo 2"),
+    tituloTabela: "Ficha Técnica",
+    linhasTabela: renderizarLinhasTabelaModelos(c1, c2),
+    tituloAnalise: "Pontos Positivos e Atenção",
+    analise1: montarAnalise(c1, "v1"),
+    analise2: montarAnalise(c2, "v2")
+  });
+
+  atualizarSeoEUrl(c1, c2);
+  observarCabecalhoPlacar();
+}
+
+function calcularMediaMarca(marca) {
+  const soma = CRITERIOS_MARCA.reduce((acc, c) => acc + marca[c.nota], 0);
+  return (soma / CRITERIOS_MARCA.length).toFixed(1);
 }
 
 function renderizarComparacaoMarcas() {
-  const m1 = MARCAS.find((m) => m.id === selectMarca1.value);
-  const m2 = MARCAS.find((m) => m.id === selectMarca2.value);
+  const m1 = MARCAS_MAP.get(selectMarca1.value) || MARCAS[0];
+  const m2 = MARCAS_MAP.get(selectMarca2.value) || MARCAS[1] || MARCAS[0];
+  const media1 = calcularMediaMarca(m1);
+  const media2 = calcularMediaMarca(m2);
 
-  const linhas =
-    renderizarLinhaTabela(`Manutenção (${m1.manutencaoNota}/10)`, m1.manutencaoTexto, m1.manutencaoNota > m2.manutencaoNota, `Manutenção (${m2.manutencaoNota}/10)`, m2.manutencaoTexto, m2.manutencaoNota > m1.manutencaoNota) +
-    renderizarLinhaTabela(`Revenda (${m1.revendaNota}/10)`, m1.revendaTexto, m1.revendaNota > m2.revendaNota, `Revenda (${m2.revendaNota}/10)`, m2.revendaTexto, m2.revendaNota > m1.revendaNota) +
-    renderizarLinhaTabela(`Rede (${m1.redeNota}/10)`, m1.redeTexto, m1.redeNota > m2.redeNota, `Rede (${m2.redeNota}/10)`, m2.redeTexto, m2.redeNota > m1.redeNota) +
-    renderizarLinhaTabela(`Pós-venda (${m1.posVendaNota}/10)`, m1.posVendaTexto, m1.posVendaNota > m2.posVendaNota, `Pós-venda (${m2.posVendaNota}/10)`, m2.posVendaTexto, m2.posVendaNota > m1.posVendaNota);
+  const montarTopo = (marca, media, rivalMedia, ladoClasse, rotuloLado) =>
+    renderizarTopoCard({
+      badgesHtml: `<span class="badge-marca">${marca.pais}</span>`,
+      ladoClasse,
+      rotuloLado,
+      titulo: marca.nome,
+      destaqueLabel: "Média Geral AutoCompara",
+      destaqueValor: `${media} / 10`,
+      venceuDestaque: Number(media) > Number(rivalMedia)
+    });
 
-  resultadoMarcas.innerHTML = `
-    <div class="card-comparacao-unificado">
-      <div class="comp-cabecalho-duplo">
-        ${renderizarTopoMarca(m1, m2, "v1", "Montadora 1")}
-        ${renderizarTopoMarca(m2, m1, "v2", "Montadora 2")}
-      </div>
+  const linhas = CRITERIOS_MARCA.map((c) =>
+    renderizarLinhaComparada(
+      { label: `${c.nome} (${m1[c.nota]}/10)`, valor: m1[c.texto], num: m1[c.nota] },
+      { label: `${c.nome} (${m2[c.nota]}/10)`, valor: m2[c.texto], num: m2[c.nota] }
+    )
+  ).join("");
 
-      <div class="comp-faixa-secao">Avaliação de Mercado</div>
+  const montarAnalise = (marca, ladoClasse) =>
+    renderizarColunaAnalise({
+      titulo: marca.nome,
+      positivos: marca.positivos,
+      negativos: marca.negativos,
+      ladoClasse,
+      rotuloPos: "Pontos Fortes da Marca",
+      rotuloNeg: "Pontos Fracos da Marca"
+    });
 
-      <table class="tabela-comparacao">
-        <tbody>${linhas}</tbody>
-      </table>
+  resultadoMarcas.innerHTML = renderizarCardComparacao({
+    topo1: montarTopo(m1, media1, media2, "v1", "Montadora 1"),
+    topo2: montarTopo(m2, media2, media1, "v2", "Montadora 2"),
+    tituloTabela: "Avaliação de Mercado",
+    linhasTabela: linhas,
+    tituloAnalise: "Pontos Fortes e Fracos",
+    analise1: montarAnalise(m1, "v1"),
+    analise2: montarAnalise(m2, "v2")
+  });
+}
 
-      <div class="comp-faixa-secao">Pontos Fortes e Fracos</div>
+function definirSeletoresAbertos(abertos) {
+  conteudoSeletores.classList.toggle("recolhido", !abertos);
+  btnToggleSeletores.setAttribute("aria-expanded", String(abertos));
+  btnToggleSeletores.textContent = abertos ? "Recolher seletores ▲" : "Alterar veículos ▼";
+}
 
-      <div class="comp-analise-dupla">
-        ${renderizarColunaAnalise(m1.nome, m1.positivos, m1.negativos, "v1")}
-        ${renderizarColunaAnalise(m2.nome, m2.positivos, m2.negativos, "v2")}
-      </div>
-    </div>
-  `;
+function iniciarDados() {
+  const opcoesMarcas = MARCAS.map((m) => ({ value: m.id, label: m.nome }));
+  preencherSelect(selectMarca1, opcoesMarcas, MARCAS[0]?.id);
+  preencherSelect(selectMarca2, opcoesMarcas, MARCAS[1]?.id || MARCAS[0]?.id);
+
+  const params = new URLSearchParams(window.location.search);
+  const base = obterCatalogoFiltrado();
+  const c1 = CATALOGO_MAP.get(params.get("c1")) || base[0];
+  const c2Param = CATALOGO_MAP.get(params.get("c2"));
+  const c2 = c2Param && c2Param.id !== c1.id ? c2Param : (base[1] || base[0]);
+
+  sincronizarLadoPorVeiculo(1, c1, base);
+  sincronizarLadoPorVeiculo(2, c2, base);
 }
 
 [1, 2].forEach((lado) => {
-  lados[lado].marca.addEventListener("change", () => {
-    atualizarCascataLado(lado, "marca");
-    renderizarComparacaoModelos();
+  ["marca", "modelo", "ano"].forEach((nivel) => {
+    lados[lado][nivel].addEventListener("change", () => {
+      atualizarCascataLado(lado, nivel);
+      renderizarComparacaoModelos();
+    });
   });
 
-  lados[lado].modelo.addEventListener("change", () => {
-    atualizarCascataLado(lado, "modelo");
-    renderizarComparacaoModelos();
-  });
-
-  lados[lado].ano.addEventListener("change", () => {
-    atualizarCascataLado(lado, "ano");
-    renderizarComparacaoModelos();
-  });
-
-  lados[lado].spec.addEventListener("change", () => {
-    renderizarComparacaoModelos();
-  });
-
+  lados[lado].spec.addEventListener("change", renderizarComparacaoModelos);
   configurarBuscaRapida(lado);
 });
 
-btnInverter.addEventListener("click", () => {
-  const carro1 = CATALOGO.find((c) => c.id === lados[1].spec.value);
-  const carro2 = CATALOGO.find((c) => c.id === lados[2].spec.value);
-  const base = obterCatalogoFiltrado();
+document.addEventListener("click", (e) => {
+  [1, 2].forEach((lado) => {
+    const ui = lados[lado];
+    if (!ui.busca.contains(e.target) && !ui.sugestoes.contains(e.target)) {
+      ui.sugestoes.classList.remove("aberta");
+    }
+  });
+});
 
-  sincronizarLadoPorVeiculo(1, carro2, base);
-  sincronizarLadoPorVeiculo(2, carro1, base);
+btnInverter.addEventListener("click", () => {
+  const c1 = CATALOGO_MAP.get(lados[1].spec.value);
+  const c2 = CATALOGO_MAP.get(lados[2].spec.value);
+  const base = obterCatalogoFiltrado();
+  sincronizarLadoPorVeiculo(1, c2, base);
+  sincronizarLadoPorVeiculo(2, c1, base);
   renderizarComparacaoModelos();
 });
 
 btnCompartilhar.addEventListener("click", () => {
   navigator.clipboard.writeText(window.location.href).then(() => {
-    const textoOriginal = btnCompartilhar.textContent;
+    const original = btnCompartilhar.textContent;
     btnCompartilhar.textContent = "Link copiado!";
     setTimeout(() => {
-      btnCompartilhar.textContent = textoOriginal;
+      btnCompartilhar.textContent = original;
     }, 2000);
   });
 });
 
 btnToggleSeletores.addEventListener("click", () => {
-  const estaRecolhido = conteudoSeletores.classList.toggle("recolhido");
-  btnToggleSeletores.setAttribute("aria-expanded", String(!estaRecolhido));
-  btnToggleSeletores.textContent = estaRecolhido ? "Alterar veículos ▼" : "Recolher seletores ▲";
+  definirSeletoresAbertos(conteudoSeletores.classList.contains("recolhido"));
 });
 
 btnStickyTopo.addEventListener("click", () => {
-  conteudoSeletores.classList.remove("recolhido");
-  btnToggleSeletores.setAttribute("aria-expanded", "true");
-  btnToggleSeletores.textContent = "Recolher seletores ▲";
+  definirSeletoresAbertos(true);
   blocoSeletores.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-window.addEventListener("scroll", () => {
-  const secaoModelosAtiva = document.getElementById("secao-modelos").classList.contains("ativa");
-  const placar = document.getElementById("bloco-placar");
-  if (!secaoModelosAtiva || !placar) {
-    barraSticky.classList.remove("visivel");
-    barraSticky.setAttribute("aria-hidden", "true");
-    return;
-  }
-
-  const rect = placar.getBoundingClientRect();
-  const mostrar = rect.top < -180;
-  barraSticky.classList.toggle("visivel", mostrar);
-  barraSticky.setAttribute("aria-hidden", String(!mostrar));
-}, { passive: true });
-
 botoesPropulsao.forEach((btn) => {
   btn.addEventListener("click", () => {
-    botoesPropulsao.forEach((b) => b.classList.remove("ativa"));
-    btn.classList.add("ativa");
     propulsaoAtual = btn.dataset.prop;
+    selecionarPill(botoesPropulsao, propulsaoAtual, "prop");
     aplicarFiltrosGlobais();
     renderizarComparacaoModelos();
   });
@@ -740,9 +714,8 @@ botoesPropulsao.forEach((btn) => {
 
 botoesCategoria.forEach((btn) => {
   btn.addEventListener("click", () => {
-    botoesCategoria.forEach((b) => b.classList.remove("ativa"));
-    btn.classList.add("ativa");
     categoriaAtual = btn.dataset.cat;
+    selecionarPill(botoesCategoria, categoriaAtual, "cat");
     aplicarFiltrosGlobais();
     renderizarComparacaoModelos();
   });
@@ -751,10 +724,8 @@ botoesCategoria.forEach((btn) => {
 botoesAtalho.forEach((btn) => {
   btn.addEventListener("click", () => {
     resetarPillsParaTodos();
-    const carro1 = CATALOGO.find((c) => c.id === btn.dataset.c1) || CATALOGO[0];
-    const carro2 = CATALOGO.find((c) => c.id === btn.dataset.c2) || CATALOGO[1];
-    sincronizarLadoPorVeiculo(1, carro1, CATALOGO);
-    sincronizarLadoPorVeiculo(2, carro2, CATALOGO);
+    sincronizarLadoPorVeiculo(1, CATALOGO_MAP.get(btn.dataset.c1) || CATALOGO[0], CATALOGO);
+    sincronizarLadoPorVeiculo(2, CATALOGO_MAP.get(btn.dataset.c2) || CATALOGO[1] || CATALOGO[0], CATALOGO);
     renderizarComparacaoModelos();
   });
 });
@@ -764,13 +735,15 @@ selectMarca2.addEventListener("change", renderizarComparacaoMarcas);
 
 botoesAba.forEach((btn) => {
   btn.addEventListener("click", () => {
-    botoesAba.forEach((b) => b.classList.remove("ativa"));
-    secoes.forEach((s) => s.classList.remove("ativa"));
+    const aba = btn.dataset.aba;
+    botoesAba.forEach((b) => b.classList.toggle("ativa", b === btn));
+    secoes.forEach((s) => s.classList.toggle("ativa", s.id === `secao-${aba}`));
 
-    btn.classList.add("ativa");
-    document.getElementById(`secao-${btn.dataset.aba}`).classList.add("ativa");
-    barraSticky.classList.remove("visivel");
-    barraSticky.setAttribute("aria-hidden", "true");
+    if (aba === "modelos") {
+      observarCabecalhoPlacar();
+    } else {
+      definirVisibilidadeSticky(false);
+    }
   });
 });
 
